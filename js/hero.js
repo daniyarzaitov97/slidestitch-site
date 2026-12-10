@@ -2,7 +2,7 @@
    число карточек считается из радиуса и кратно числу сцен. Сцена (js/scenes.js) играет только у карточки на вершине.
    С движением: колесо выезжает снизу, медленно дрейфует (2,2°/с) и докручивается скоростью прокрутки; знак-стежок в H1
    поворачивается на 180° за высоту hero. Без движения – «Сетка» на вершине, у всех карточек ключевой кадр. */
-import { SC, ORDER, mount, restCur, makeTl } from './scenes.js?v=5';
+import { SC, ORDER, mount, restCur, makeTl } from './scenes.js?v=6';
 
 export const initHero = ({ motionOn, lenis }) => {
   const hub = document.getElementById('hub'), wheel = document.getElementById('wheel');

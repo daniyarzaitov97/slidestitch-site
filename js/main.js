@@ -1,14 +1,15 @@
 /* Запуск. Режимы: ?static – без анимаций, всё видно (для скриншотов); &to=<id> – показать секцию (headless не рисует прокрутку,
    поэтому страница сдвигается отрицательным margin); prefers-reduced-motion – как static, но Lenis тоже выключен.
    Движение – js/motion.js (описание приёмов в docs/motion.md), 3D – js/scene.js лениво (docs/scene.md). */
-import { initMotion } from './motion.js?v=5';
-import { initNav } from './nav.js?v=5';
-import { initHero } from './hero.js?v=5';
-import { initTab } from './tab.js?v=5';
-import { initFeatures } from './features.js?v=5';
-import { initKeys } from './keys.js?v=5';
-import { initCharts } from './charts.js?v=5';
-import { initBuy } from './buy.js?v=5';
+import { initMotion } from './motion.js?v=6';
+import { initNav } from './nav.js?v=6';
+import { initHero } from './hero.js?v=6';
+import { initTab } from './tab.js?v=6';
+import { initFeatures } from './features.js?v=6';
+import { initKeys } from './keys.js?v=6';
+import { initCharts } from './charts.js?v=6';
+import { initBuy } from './buy.js?v=6';
+import { initTags } from './tags.js?v=6';
 
 const params = new URLSearchParams(location.search);
 const isStatic = params.has('static');
@@ -78,6 +79,7 @@ document.fonts.ready.then(() => {
   initKeys({ motionOn });
   initCharts({ motionOn });
   initBuy({ motionOn });
+  initTags();
   /* ссылка с data-open открывает ответ faq (details), прокрутку делает Lenis или браузер */
   document.querySelectorAll('[data-open]').forEach(a => a.addEventListener('click', () => { const d = document.getElementById(a.dataset.open); if (d) d.open = true; }));
   if (motionOn) ScrollTrigger.refresh();  /* секции дорисовали себя – пересчитать точки срабатывания */

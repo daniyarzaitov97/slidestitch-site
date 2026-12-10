@@ -11,10 +11,10 @@
   <link rel="preload" href="assets/fonts/MedeoSans.ttf" as="font" type="font/ttf" crossorigin>
 
   <!-- Стили: порядок важен – токены → база → компоненты → секции. Перед выкладкой поднять ?v=N -->
-  <link rel="stylesheet" href="styles/tokens.css?v=5">
-  <link rel="stylesheet" href="styles/base.css?v=5">
-  <link rel="stylesheet" href="styles/components.css?v=5">
-  <link rel="stylesheet" href="styles/sections.css?v=5">
+  <link rel="stylesheet" href="styles/tokens.css?v=6">
+  <link rel="stylesheet" href="styles/base.css?v=6">
+  <link rel="stylesheet" href="styles/components.css?v=6">
+  <link rel="stylesheet" href="styles/sections.css?v=6">
 
   <!-- 3D: Three.js через importmap, грузится лениво из js/scene.js только если на странице есть [data-scene] -->
   <script type="importmap">
@@ -72,7 +72,7 @@
           </div>
           <div class="bar__offer">
             <p class="title-l">290 ₽ один раз</p>
-            <p class="body-m">Без&nbsp;подписки. Цена до&nbsp;31&nbsp;декабря, с&nbsp;1&nbsp;января&nbsp;– 490&nbsp;₽. Файл установки придёт на&nbsp;почту.</p>
+            <p class="body-m">Без&nbsp;подписки. Цена до&nbsp;31&nbsp;декабря, с&nbsp;1&nbsp;января&nbsp;– 490&nbsp;₽. Ключ и&nbsp;ссылка на&nbsp;скачивание придут на&nbsp;почту.</p>
             <a class="btn" href="#buy" aria-label="Купить за 290 ₽"><span class="btn__p">Купить за <s class="btn__old">490&nbsp;₽</s> 290&nbsp;₽</span> <span class="btn__arr" aria-hidden="true">→</span></a>
           </div>
         </div>
@@ -92,7 +92,7 @@
       </div>
       <div class="hero__buy" data-reveal="fade" data-reveal-delay="0.2">
         <a class="btn" href="#buy" aria-label="Купить за 290 ₽"><span class="btn__p">Купить за <s class="btn__old">490&nbsp;₽</s> 290&nbsp;₽</span> <span class="btn__arr" aria-hidden="true">→</span></a>
-        <p class="body-m muted">Для&nbsp;PowerPoint на&nbsp;Windows. До&nbsp;31&nbsp;декабря&nbsp;– 290&nbsp;₽, с&nbsp;1&nbsp;января&nbsp;– 490&nbsp;₽. Установщик придёт на&nbsp;почту.</p>
+        <p class="body-m muted">Для&nbsp;PowerPoint на&nbsp;Windows. До&nbsp;31&nbsp;декабря&nbsp;– 290&nbsp;₽, с&nbsp;1&nbsp;января&nbsp;– 490&nbsp;₽. Ключ и&nbsp;ссылка на&nbsp;скачивание придут на&nbsp;почту.</p>
       </div>
     </div>
     <div class="wheel" id="wheel" aria-label="Что умеет SlideStitch: восемь главных функций">
@@ -251,7 +251,7 @@
   <!-- 4. Главные фишки крупно: «Изменение» и дальше по списку владельца, формат «Изменения», переключатель из панели надстройки, стороны чередуются (карта секций: keys) -->
   <section id="keys" data-surface="dark" aria-labelledby="keysTitle">
     <h2 class="visually-hidden" id="keysTitle">Главные функции</h2>
-    <p class="tag tag--start ui" data-reveal="fade"><svg class="tag__cur" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3l14 8.2-6.2 1.5L9.6 19z"/></svg>Главное<span class="sel-frame sel-frame--tag" aria-hidden="true" data-reveal="frame"><i></i><i></i><i></i><i></i></span></p>
+    <p class="tag tag--start ui" data-reveal="fade"><svg class="tag__cur" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3l14 8.2-6.2 1.5L9.6 19z"/></svg>Главные фишки<span class="sel-frame sel-frame--tag" aria-hidden="true" data-reveal="frame"><i></i><i></i><i></i><i></i></span></p>
     <article class="chg" id="change">
       <div class="chg__text">
         <h3 class="title-l" data-reveal="lines">А&nbsp;на сколько мы&nbsp;выросли?</h3>
@@ -332,13 +332,37 @@
     </div>
   </section>
 
-  <!-- 6. Работа с текстом и правками: две карточки с иконками ленты «ТЗ из Word» и «Правки», без своих сцен (карта секций: edits) -->
-  <section id="edits" aria-labelledby="editsTitle">
-    <h2 class="visually-hidden" id="editsTitle">Работа с&nbsp;текстом и&nbsp;правками</h2>
-    <div class="ed__list" data-reveal="stagger">
-      <article class="ed__card"><img src="assets/img/ribbon/brief.png" width="96" height="96" alt=""><h3 class="title-m">Вам прислали 30 страниц в&nbsp;Word</h3><p class="body-m">Откройте ТЗ в&nbsp;SlideStitch. Плагин разобьёт текст по&nbsp;слайдам. Можно разложить всё сразу или&nbsp;выбрать на&nbsp;слайде текстовый блок и&nbsp;щёлкнуть по&nbsp;нужному абзацу в&nbsp;ТЗ.</p></article>
-      <article class="ed__card"><img src="assets/img/ribbon/edits.png" width="96" height="96" alt=""><h3 class="title-m">«И&nbsp;ещё несколько небольших правок»</h3><p class="body-m">Вставьте список из&nbsp;переписки, загрузите документ Word или&nbsp;соберите комментарии из&nbsp;презентации. SlideStitch разложит правки по&nbsp;слайдам и&nbsp;составит чек-лист.</p></article>
+  <!-- 6. Мелочи, которых не было в PowerPoint: 22 тега-кнопки, подсказка по наведению, фокусу или касанию; заменила две карточки «ТЗ из Word» и «Правки» (карта секций: more) -->
+  <section id="more" class="section--dark" data-surface="dark">
+    <div class="tg__head">
+      <h2 class="display-m" data-reveal="lines">А&nbsp;ещё вот это всё</h2>
+      <p class="body-l" data-reveal="fade" data-reveal-delay="0.1">Те&nbsp;самые мелочи, к&nbsp;которым привыкаешь за&nbsp;пару дней, а&nbsp;потом удивляешься, почему их&nbsp;изначально не&nbsp;было в&nbsp;PowerPoint.</p>
+      <p class="tg__hint body-m muted" id="tgHint" data-reveal="fade" data-reveal-delay="0.15">Наведите на&nbsp;то, что&nbsp;заинтересовало.</p>
     </div>
+    <ul class="tg__list" id="tgList" data-reveal="stagger" data-reveal-delay="0.25" data-reveal-stagger="0.035" data-reveal-dur="0.4" data-reveal-y="--reveal-y-s">
+      <li class="tg__it"><button class="tg__b tag-text" type="button" aria-describedby="tgTip1">Импорт ТЗ&nbsp;из&nbsp;Word</button><span class="tg__tip pane-text" role="tooltip" id="tgTip1">Загрузите документ и&nbsp;переносите текст на&nbsp;слайды одним кликом. Даже если Word не&nbsp;установлен.</span></li>
+      <li class="tg__it"><button class="tg__b tag-text" type="button" aria-describedby="tgTip2">Чек-лист правок</button><span class="tg__tip pane-text" role="tooltip" id="tgTip2">Соберите правки в&nbsp;одном месте и&nbsp;отмечайте выполненные. Переставили слайды? Правки переедут вместе с&nbsp;ними.</span></li>
+      <li class="tg__it"><button class="tg__b tag-text" type="button" aria-describedby="tgTip3">Сбор комментариев</button><span class="tg__tip pane-text" role="tooltip" id="tgTip3">Соберите комментарии со&nbsp;всех слайдов в&nbsp;один список. Нажмите на&nbsp;комментарий, чтобы перейти к&nbsp;нужному слайду.</span></li>
+      <li class="tg__it"><button class="tg__b tag-text" type="button" aria-describedby="tgTip4">Зум к&nbsp;курсору</button><span class="tg__tip pane-text" role="tooltip" id="tgTip4">Приближайте именно тот участок слайда, на&nbsp;который указывает курсор. Как в&nbsp;Figma.</span></li>
+      <li class="tg__it"><button class="tg__b tag-text" type="button" aria-describedby="tgTip5">Блокировка перелистывания</button><span class="tg__tip pane-text" role="tooltip" id="tgTip5">Колёсико мыши прокручивает увеличенный слайд до&nbsp;края и&nbsp;останавливается. На&nbsp;соседний слайд вы&nbsp;случайно не&nbsp;перескочите.</span></li>
+      <li class="tg__it"><button class="tg__b tag-text" type="button" aria-describedby="tgTip6">Отступы между объектами</button><span class="tg__tip pane-text" role="tooltip" id="tgTip6">Выделите несколько объектов и&nbsp;задайте расстояние между ними одним числом. Можно даже отрицательным.</span></li>
+      <li class="tg__it"><button class="tg__b tag-text" type="button" aria-describedby="tgTip7">Отступы внутри плашек</button><span class="tg__tip pane-text" role="tooltip" id="tgTip7">Настройте отступы с&nbsp;каждой стороны. SlideStitch умеет считать расстояние до&nbsp;самих строк текста.</span></li>
+      <li class="tg__it"><button class="tg__b tag-text" type="button" aria-describedby="tgTip8">Плашки по&nbsp;размеру текста</button><span class="tg__tip pane-text" role="tooltip" id="tgTip8">Меняйте текст&nbsp;– плашка будет расти вместе с&nbsp;ним, сохраняя заданные отступы.</span></li>
+      <li class="tg__it"><button class="tg__b tag-text" type="button" aria-describedby="tgTip9">Скругление изображений</button><span class="tg__tip pane-text" role="tooltip" id="tgTip9">Задайте точный радиус скругления сразу нескольким изображениям.</span></li>
+      <li class="tg__it"><button class="tg__b tag-text" type="button" aria-describedby="tgTip10">Вложенные скругления</button><span class="tg__tip pane-text" role="tooltip" id="tgTip10">SlideStitch рассчитает радиус внутренних углов с&nbsp;учётом внешнего радиуса и&nbsp;отступа между фигурами.</span></li>
+      <li class="tg__it"><button class="tg__b tag-text" type="button" aria-describedby="tgTip11">Скругление внутри групп</button><span class="tg__tip pane-text" role="tooltip" id="tgTip11">Меняйте радиусы фигур, сохраняя группировку объектов.</span></li>
+      <li class="tg__it"><button class="tg__b tag-text" type="button" aria-describedby="tgTip12">Текст без&nbsp;внутренних полей</button><span class="tg__tip pane-text" role="tooltip" id="tgTip12">Уберите стандартные поля текстовых блоков сразу во&nbsp;всей презентации. Сам текст останется на&nbsp;месте.</span></li>
+      <li class="tg__it"><button class="tg__b tag-text" type="button" aria-describedby="tgTip13">Поиск и&nbsp;замена шрифтов</button><span class="tg__tip pane-text" role="tooltip" id="tgTip13">Узнайте, какие шрифты и&nbsp;размеры встречаются в&nbsp;презентации. Выберите сочетание и&nbsp;замените его на&nbsp;нужный стиль.</span></li>
+      <li class="tg__it"><button class="tg__b tag-text" type="button" aria-describedby="tgTip14">Поиск цветов презентации</button><span class="tg__tip pane-text" role="tooltip" id="tgTip14">Найдите все цвета текста, заливок и&nbsp;контуров. В&nbsp;том числе тот самый синий, который немного отличается от&nbsp;остальных.</span></li>
+      <li class="tg__it"><button class="tg__b tag-text" type="button" aria-describedby="tgTip15">Импорт и&nbsp;экспорт стилей</button><span class="tg__tip pane-text" role="tooltip" id="tgTip15">Переносите стили текста и&nbsp;палитры между презентациями или делитесь ими с&nbsp;командой.</span></li>
+      <li class="tg__it"><button class="tg__b tag-text" type="button" aria-describedby="tgTip16">Акцент на&nbsp;одном ряду</button><span class="tg__tip pane-text" role="tooltip" id="tgTip16">Выделите нужный ряд цветом, а&nbsp;остальные сделайте серыми.</span></li>
+      <li class="tg__it"><button class="tg__b tag-text" type="button" aria-describedby="tgTip17">Минимум и&nbsp;максимум</button><span class="tg__tip pane-text" role="tooltip" id="tgTip17">Покажите крайние значения на&nbsp;графике. Остальные подписи можно приглушить или скрыть.</span></li>
+      <li class="tg__it"><button class="tg__b tag-text" type="button" aria-describedby="tgTip18">Акцент на&nbsp;последнем значении</button><span class="tg__tip pane-text" role="tooltip" id="tgTip18">Оставьте только последние цифры каждого ряда. Особенно удобно для&nbsp;регулярных отчётов.</span></li>
+      <li class="tg__it"><button class="tg__b tag-text" type="button" aria-describedby="tgTip19">Среднегодовой рост</button><span class="tg__tip pane-text" role="tooltip" id="tgTip19">Выберите две точки на&nbsp;графике. SlideStitch рассчитает среднегодовой темп прироста между ними.</span></li>
+      <li class="tg__it"><button class="tg__b tag-text" type="button" aria-describedby="tgTip20">Сравнение разных рядов</button><span class="tg__tip pane-text" role="tooltip" id="tgTip20">Покажите разницу между двумя показателями прямо на&nbsp;графике. Например, между выручкой и&nbsp;прибылью.</span></li>
+      <li class="tg__it"><button class="tg__b tag-text" type="button" aria-describedby="tgTip21">Раскладка текста по&nbsp;слайдам</button><span class="tg__tip pane-text" role="tooltip" id="tgTip21">SlideStitch разберёт документ Word и&nbsp;распределит текст по&nbsp;новым или существующим слайдам.</span></li>
+      <li class="tg__it"><button class="tg__b tag-text" type="button" aria-describedby="tgTip22">Настройка при&nbsp;запуске</button><span class="tg__tip pane-text" role="tooltip" id="tgTip22">Выберите, какие инструменты будут включаться автоматически при&nbsp;открытии PowerPoint.</span></li>
+    </ul>
   </section>
 
   <!-- 7. Снятие возражений: заказчику надстройка не нужна; данные, стили, режимы, требования (карта секций: safe) -->
@@ -388,13 +412,13 @@
           <p class="body-l">Все инструменты SlideStitch для&nbsp;Windows. Без&nbsp;подписки и&nbsp;ежемесячных платежей.</p>
           <p class="body-m by__soon">Цена действует до&nbsp;31&nbsp;декабря, с&nbsp;1&nbsp;января&nbsp;– 490&nbsp;₽.</p>
           <a class="btn" href="#buy" aria-label="Купить за 290 ₽"><span class="btn__p">Купить за <s class="btn__old">490&nbsp;₽</s> 290&nbsp;₽</span> <span class="btn__arr" aria-hidden="true">→</span></a>
-          <p class="body-s by__note">Установщик придёт на&nbsp;почту. Если плагин вам не&nbsp;подойдёт, напишите мне в&nbsp;течение 7 дней с&nbsp;момента покупки. Я&nbsp;верну полную сумму.</p>
+          <p class="body-s by__note">Ключ и&nbsp;ссылка на&nbsp;скачивание придут на&nbsp;почту. Если плагин вам не&nbsp;подойдёт, напишите мне в&nbsp;течение 7 дней с&nbsp;момента покупки. Я&nbsp;верну полную сумму.</p>
           <a class="by__how ui" href="#faq-install" data-open="faq-install">Как установить SlideStitch</a>
         </div>
         <ul class="by__plate body-m">
           <li>Все инструменты: сетка, мм и&nbsp;px, замер, скругление, стили, переносы, 20 диаграмм, «Изменение», ТЗ&nbsp;из&nbsp;Word и&nbsp;правки.</li>
           <li>PowerPoint 2016, 2019, 2021, 2024 и&nbsp;Microsoft&nbsp;365 на&nbsp;Windows.</li>
-          <li>Оплата через Робокассу, установщик придёт на&nbsp;почту.</li>
+          <li>Оплата через Робокассу, ключ и&nbsp;ссылка на&nbsp;скачивание придут на&nbsp;почту.</li>
           <li>Купили с&nbsp;телефона&nbsp;– письмо дождётся вас, а&nbsp;установить SlideStitch можно позже на&nbsp;компьютере.</li>
         </ul>
       </div>
@@ -427,7 +451,7 @@
     <div class="fq__list" data-reveal="stagger">
       <details class="fq__it" id="faq-install" open>
         <summary class="title-m">Как установить SlideStitch?<svg class="fq__ico" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3v14M3 10h14"/></svg></summary>
-        <div class="fq__a body-m"><p>После оплаты на&nbsp;почту придёт файл SlideStitch-Setup.exe. Запустите его на&nbsp;компьютере с&nbsp;Windows, где стоит PowerPoint. После установки в&nbsp;PowerPoint появится вкладка SlideStitch.</p></div>
+        <div class="fq__a body-m"><p>После оплаты на&nbsp;почту придут ключ и&nbsp;ссылка на&nbsp;страницу скачивания. Скачайте установщик для&nbsp;Windows, запустите его на&nbsp;компьютере с&nbsp;PowerPoint и&nbsp;введите ключ в&nbsp;окне SlideStitch. После установки в&nbsp;PowerPoint появится вкладка SlideStitch.</p></div>
       </details>
       <details class="fq__it">
         <summary class="title-m">Почему Windows показывает предупреждение SmartScreen?<svg class="fq__ico" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3v14M3 10h14"/></svg></summary>
@@ -438,12 +462,12 @@
         <div class="fq__a body-m"><p>Да. В&nbsp;течение 7 дней с&nbsp;момента покупки напишите на&nbsp;<a href="mailto:hello@slidestitch.ru">hello@slidestitch.ru</a> и&nbsp;укажите почту, которую использовали при&nbsp;оплате. Я&nbsp;верну полную сумму. Объяснять причину не&nbsp;нужно.</p></div>
       </details>
       <details class="fq__it">
-        <summary class="title-m">Письмо с&nbsp;файлом не&nbsp;пришло. Что делать?<svg class="fq__ico" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3v14M3 10h14"/></svg></summary>
+        <summary class="title-m">Письмо с&nbsp;ключом не&nbsp;пришло. Что делать?<svg class="fq__ico" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3v14M3 10h14"/></svg></summary>
         <div class="fq__a body-m"><p>Проверьте папки «Спам» и&nbsp;«Промоакции»: письмо уходит на&nbsp;адрес, который вы указали при&nbsp;оплате. Если его нет и&nbsp;там, напишите автору&nbsp;– контакты внизу страницы.</p></div>
       </details>
       <details class="fq__it">
         <summary class="title-m">Можно купить с&nbsp;телефона?<svg class="fq__ico" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3v14M3 10h14"/></svg></summary>
-        <div class="fq__a body-m"><p>Да. Письмо с&nbsp;файлом дождётся вас, а&nbsp;установить SlideStitch можно позже на&nbsp;компьютере.</p></div>
+        <div class="fq__a body-m"><p>Да. Письмо с&nbsp;ключом дождётся вас, а&nbsp;установить SlideStitch можно позже на&nbsp;компьютере.</p></div>
       </details>
       <details class="fq__it">
         <summary class="title-m">Есть версия для&nbsp;Mac?<svg class="fq__ico" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3v14M3 10h14"/></svg></summary>
@@ -500,6 +524,6 @@
   </div>
 </dialog>
 
-  <script type="module" src="js/main.js?v=5"></script>
+  <script type="module" src="js/main.js?v=6"></script>
 </body>
 </html>

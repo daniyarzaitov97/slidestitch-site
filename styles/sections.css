@@ -78,8 +78,8 @@
 .ft__head { display: flex; flex-direction: column; align-items: center; gap: var(--space-28); text-align: center; }
 .ft__head h2 span { display: block; white-space: nowrap; }  /* всегда две строки (правка владельца) */
 .ft__head p { max-width: var(--lead-max); text-wrap: balance; }
-/* окно во всю сетку, высота – по экрану под полосой меню */
-.win { position: relative; display: flex; flex-direction: column; width: 100%; height: var(--win-h); border-radius: var(--radius-m); overflow: hidden; background: var(--color-bg-elevated); color: var(--color-fg); }
+/* окно во всю сетку, но не шире --win-max (правка владельца: на больших экранах уже), высота – по экрану под полосой меню */
+.win { position: relative; display: flex; flex-direction: column; align-self: center; width: 100%; max-width: var(--win-max); height: var(--win-h); border-radius: var(--radius-m); overflow: hidden; background: var(--color-bg-elevated); color: var(--color-fg); }
 .win__tabs { flex: none; display: flex; gap: var(--rb-tab-gap); padding: 0 var(--rb-tab-pad); overflow: hidden; white-space: nowrap; }
 .win__tabs > * { flex: none; padding: var(--space-12) 0 var(--rb-tab-pb); border-bottom: var(--rb-tab-line) solid transparent; }
 .win__tabs b { font-weight: var(--fw-logo); border-color: var(--color-accent); }
@@ -398,10 +398,10 @@ html:not(.has-motion) .prog { visibility: hidden; }
 .by__head { display: flex; flex-direction: column; align-items: center; gap: var(--space-32); text-align: center; }
 .seg button[aria-selected="true"] { background: var(--color-bg-elevated); color: var(--color-fg); }
 /* обе панели лежат в одной ячейке: карточка держит высоту большей, страница не прыгает при переключении */
-.by__card { display: grid; width: 100%; padding: var(--space-48); border-radius: var(--radius-m); box-shadow: inset 0 0 0 1px var(--color-paper-30); }
+.by__card { display: grid; width: 100%; max-width: var(--by-card-max); padding: var(--space-48); border-radius: var(--radius-m); box-shadow: inset 0 0 0 1px var(--color-paper-30); }
 .by__panel { grid-area: 1 / 1; display: grid; grid-template-columns: repeat(var(--columns), 1fr); column-gap: var(--gutter); row-gap: var(--space-32); align-items: start; }
 .by__panel:not(.is-on) { visibility: hidden; }
-.by__price { grid-column: 1 / span 6; display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-16); }
+.by__price { grid-column: 1 / span 7; display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-16); }
 .by__price .btn { margin-top: var(--space-16); }
 .by__price p { max-width: var(--safe-lead-max); }
 .by__soon { color: var(--color-accent); }
@@ -410,7 +410,7 @@ html:not(.has-motion) .prog { visibility: hidden; }
 .by__how { text-decoration: underline; text-underline-offset: var(--space-4); transition: text-decoration-color var(--dur-250) var(--ease-out); border-radius: var(--radius-s); }
 @media (hover: hover) { .by__how:hover { text-decoration-color: var(--color-paper-0); } }
 .by__how:focus-visible { outline: var(--focus-ring) solid currentColor; outline-offset: var(--space-4); }
-.by__plate { grid-column: 9 / span 4; display: flex; flex-direction: column; padding: var(--space-32); border-radius: var(--radius-m); background: var(--color-bg-elevated); color: var(--color-fg); }
+.by__plate { grid-column: 8 / span 5; display: flex; flex-direction: column; padding: var(--space-32); border-radius: var(--radius-m); background: var(--color-bg-elevated); color: var(--color-fg); }
 .by__plate li { padding: var(--space-16) 0; border-top: 1px solid var(--color-line); }
 .by__plate li:first-child { border-top: 0; padding-top: 0; }
 .by__plate li:last-child { padding-bottom: 0; }
@@ -503,15 +503,33 @@ html:not(.has-motion) .prog { visibility: hidden; }
   .fo__nav { grid-template-columns: 1fr 1fr; row-gap: var(--space-32); }
 }
 
-/* 06 edits – работа с текстом и правками: две компактные карточки с иконками ленты «ТЗ из Word» и «Правки»;
-   своих сцен нет. Бумага, карточки – поверхность «линия», 6 колонок каждая */
-#edits { padding: var(--space-160) var(--page-margin) 0; }
-.ed__list { display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--gutter); }
-.ed__card { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-16); padding: var(--space-32); border-radius: var(--radius-m); background: var(--color-bg-sheet); }
-.ed__card img { width: var(--space-48); height: var(--space-48); margin-bottom: var(--space-8); }
-.ed__card p { max-width: var(--safe-item-max); }
+/* 06 more – «А ещё вот это всё»: 22 тега-кнопки по центру, подсказка по наведению, фокусу или касанию (js/tags.js).
+   Тёмная, как charts перед ней (решение владельца), – отступ сверху даёт charts. Радиус тегов – как у .hero__chip (--radius-m).
+   Подсказка – светлая плашка на тёмном (грабли: тёмное на чёрном не читается), absolute от своего тега – всплывающий элемент */
+#more { display: flex; flex-direction: column; align-items: center; gap: var(--space-48); padding: 0 var(--page-margin) var(--space-160); }
+.tg__head { display: flex; flex-direction: column; align-items: center; gap: var(--space-20); text-align: center; }
+.tg__head .body-l { max-width: var(--tg-lead-max); text-wrap: balance; }
+.tg__list { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-10); max-width: var(--tg-max); }
+.tg__it { position: relative; display: flex; max-width: 100%; }
+.tg__it.is-open { z-index: var(--z-content); }
+.tg__b { max-width: 100%; padding: var(--space-12) var(--space-20); border-radius: var(--radius-m); box-shadow: inset 0 0 0 1px var(--color-paper-30); text-align: center; text-wrap: balance; touch-action: manipulation; transition: transform var(--dur-200) var(--ease-out), background-color var(--dur-200) var(--ease-out), color var(--dur-200) var(--ease-out), box-shadow var(--dur-200) var(--ease-out); }
+@media (hover: hover) { .tg__b:hover { transform: translateY(calc(var(--tag-lift) * -1)); box-shadow: inset 0 0 0 1px var(--color-paper); } }
+.tg__b:focus-visible { outline: var(--focus-ring) solid var(--color-paper); outline-offset: var(--space-2); }
+.tg__it.is-open .tg__b { background: var(--color-accent); color: var(--color-fg-on-accent); box-shadow: inset 0 0 0 1px var(--color-accent); }
+.tg__tip { position: absolute; left: 0; top: 0; display: none; width: max-content; max-width: var(--tip-max); padding: var(--space-16) var(--space-18); border-radius: var(--radius-m); background: var(--color-bg-elevated); color: var(--color-fg); text-align: left; text-wrap: pretty; transition: opacity var(--dur-200) var(--ease-out); }
+.tg__it.is-open .tg__tip { display: block; }
+@starting-style { .tg__it.is-open .tg__tip { opacity: 0; } }
+/* мостик через зазор между тегом и подсказкой: курсор доходит до текста, не выходя из пары */
+.tg__tip::before { content: ""; position: absolute; left: 0; right: 0; top: 100%; height: var(--tip-gap); }
+.tg__tip[data-side="bottom"]::before { top: auto; bottom: 100%; }
+@media (prefers-reduced-motion: reduce) { .tg__b { transition: none; } .tg__b:hover { transform: none; } .tg__tip { transition: none; } }
 @media (max-width: 768px) {
-  #edits { padding: var(--space-96) var(--page-margin) 0; }
-  .ed__list { grid-template-columns: 1fr; }
-  .ed__card { padding: var(--space-24); }
+  #more { gap: var(--space-32); padding: 0 var(--page-margin) var(--space-96); }
+  .tg__list { gap: var(--space-8); }
+  .tg__b { padding: var(--space-10) var(--space-14); }
+}
+@media (max-width: 500px) {
+  .tg__list { gap: var(--space-6); }
+  .tg__b { padding: var(--space-8) var(--space-12); }
+  .tg__tip { padding: var(--space-14) var(--space-16); }
 }

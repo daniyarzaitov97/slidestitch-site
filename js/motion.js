@@ -1,6 +1,6 @@
 /* Реестр приёмов data-reveal. Каждый приём описан в docs/motion.md до того, как появился здесь.
    Порядок в элементе: подготовить начальное состояние → пометить is-ready (снять visibility: hidden) → твин по ScrollTrigger.
-   Переопределения из разметки: data-reveal-delay="0.2", data-reveal-stagger="0.05". */
+   Переопределения из разметки: data-reveal-delay="0.2", data-reveal-stagger="0.05"; у stagger ещё data-reveal-dur="0.4", data-reveal-y="--reveal-y-s". */
 const css = name => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
 const num = (el, key, fallback) => (el.dataset[key] !== undefined ? parseFloat(el.dataset[key]) : fallback);
 const ready = el => el.classList.add('is-ready');
@@ -32,9 +32,11 @@ export const PRESETS = {
       .to(kids, { autoAlpha: 1, y: 0, duration: 0.6, ease: 'power3.out', stagger: num(el, 'revealStagger', 0.1) }, '-=0.5');
   },
   'stagger': (el) => {
+    /* data-reveal-y – имя токена сдвига (--reveal-y-s), data-reveal-dur – длительность каждого */
     const kids = Array.from(el.children);
-    gsap.set(kids, { autoAlpha: 0, y: yPx() }); ready(el);
-    gsap.to(kids, { autoAlpha: 1, y: 0, duration: 0.8, ease: 'power3.out', stagger: num(el, 'revealStagger', 0.08), delay: num(el, 'revealDelay', 0), scrollTrigger: trigger(el) });
+    const y = el.dataset.revealY ? (parseFloat(css(el.dataset.revealY)) || yPx()) : yPx();
+    gsap.set(kids, { autoAlpha: 0, y }); ready(el);
+    gsap.to(kids, { autoAlpha: 1, y: 0, duration: num(el, 'revealDur', 0.8), ease: 'power3.out', stagger: num(el, 'revealStagger', 0.08), delay: num(el, 'revealDelay', 0), scrollTrigger: trigger(el) });
   },
   'frame': (el) => {
     /* маркеры рамки выделения выскакивают по одному, как у только что выделенного объекта */

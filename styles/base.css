@@ -51,6 +51,7 @@ p, li { text-wrap: pretty; }
 .body-l     { font-size: var(--fs-body-l); line-height: var(--lh-body-l); letter-spacing: var(--ls-body-l); }
 .body-m     { font-size: var(--fs-body-m); line-height: var(--lh-body); }
 .ui         { font-size: var(--fs-ui); line-height: var(--lh-ui); letter-spacing: var(--ls-ui); font-weight: var(--fw-ui); }
+.tag-text   { font-size: var(--fs-tag); line-height: var(--lh-ui); letter-spacing: var(--ls-ui); font-weight: var(--fw-ui); }   /* теги more */
 .body-s     { font-size: var(--fs-body-s); line-height: var(--lh-body-s); font-weight: var(--fw-body-s); }
 /* текст компонентов: кнопка покупки, надпись логотипа, ссылки панели меню */
 .btn        { font-size: var(--fs-btn); line-height: var(--lh-ui); }

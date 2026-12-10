@@ -2,7 +2,7 @@
    Переключатель – из панели надстройки (подписи из GridPanel.cs, Units.cs, Connect.cs, ChartPanels.cs, StylesPanel.cs,
    TextTools.cs), слайд меняется на глазах. С движением – приём `key-autoplay`: громкое появление сцены, потом переключатель
    сам идёт по вариантам раз в 3 с, пока посетитель не нажмёт. Без движения – кадр «still» каждой фишки. */
-import { HY, rp, U0, U1, AR } from './scenes.js?v=5';
+import { HY, rp, U0, U1, AR } from './scenes.js?v=6';
 const tok = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
 
 export const initKeys = ({ motionOn }) => {
