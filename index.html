@@ -1,0 +1,505 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>SlideStitch – тот же PowerPoint, только удобнее</title>
+  <meta name="description" content="Плагин для дизайнеров и аналитиков, которые работают в PowerPoint. Сетки, точные отступы, переносы текста, 20 диаграмм и чек-листы правок.">
+
+  <!-- Шрифт: Medeo Sans из assets/fonts (подключён в base.css), один файл – предзагрузка -->
+  <link rel="preload" href="assets/fonts/MedeoSans.ttf" as="font" type="font/ttf" crossorigin>
+
+  <!-- Стили: порядок важен – токены → база → компоненты → секции. Перед выкладкой поднять ?v=N -->
+  <link rel="stylesheet" href="styles/tokens.css?v=5">
+  <link rel="stylesheet" href="styles/base.css?v=5">
+  <link rel="stylesheet" href="styles/components.css?v=5">
+  <link rel="stylesheet" href="styles/sections.css?v=5">
+
+  <!-- 3D: Three.js через importmap, грузится лениво из js/scene.js только если на странице есть [data-scene] -->
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.186.1/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.186.1/examples/jsm/"
+    }
+  }
+  </script>
+
+  <!-- Движение: GSAP + ScrollTrigger + SplitText, плавный скролл – Lenis. Версии закреплены, см. LOG.md -->
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/SplitText.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.3.26/dist/lenis.min.js"></script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="mark" viewBox="188 188 624 624"><path d="M237.2 337.3L376.1 198.4A35.5 35.5 0 0 1 401.2 188L689.4 188A30.5 30.5 0 0 1 710.9 240.1L601.4 349.6A1.5 1.5 0 0 1 600.4 350L420.1 350A1.5 1.5 0 0 0 419.1 352.6L510.4 443.9A1.5 1.5 0 0 1 510.4 446.1L396.1 560.4A1.5 1.5 0 0 1 393.9 560.4L237.2 403.7A47 47 0 0 1 237.2 337.3ZM762.8 662.7L623.9 801.6A35.5 35.5 0 0 1 598.8 812L310.6 812A30.5 30.5 0 0 1 289.1 759.9L398.6 650.4A1.5 1.5 0 0 1 399.6 650L579.9 650A1.5 1.5 0 0 0 580.9 647.4L489.6 556.1A1.5 1.5 0 0 1 489.6 553.9L603.9 439.6A1.5 1.5 0 0 1 606.1 439.6L762.8 596.3A47 47 0 0 1 762.8 662.7Z"/></symbol>
+</svg>
+
+<header class="nav">
+  <div class="bar" id="bar">
+    <div class="bar__top ui">
+      <button class="bar__menu" type="button" id="menuBtn" aria-expanded="false" aria-controls="menuPanel">
+        <span class="bar__burger" aria-hidden="true"><i></i><i></i></span>
+        <span class="roll"><span>Меню</span><span aria-hidden="true">Меню</span></span>
+      </button>
+      <a class="bar__logo" href="#hero" aria-label="SlideStitch">
+        <svg viewBox="0 0 1000 1000" aria-hidden="true"><rect width="1000" height="1000" fill="var(--color-accent)"/><use href="#mark" x="188" y="188" width="624" height="624" fill="var(--color-fg-on-accent)"/></svg>
+        <b class="logo-text">SlideStitch</b>
+      </a>
+      <div class="bar__right">
+        <button class="bar__lang" type="button" aria-label="Язык: русский, переключить на английский"><b>RU</b><span>EN</span></button>
+        <a class="bar__buy" href="#buy"><span class="roll"><span>Купить</span><span aria-hidden="true">Купить</span></span></a>
+      </div>
+    </div>
+    <div class="bar__panel" id="menuPanel">
+      <div class="bar__clip">
+        <div class="bar__grid">
+          <div class="bar__col">
+            <p class="body-s">Продукт</p>
+            <a class="menu-link" href="#hero">Что умеет</a>
+            <a class="menu-link" href="#tab">О&nbsp;плагине</a>
+            <a class="menu-link" href="#features">Интерактивное демо</a>
+            <a class="menu-link" href="#keys">Главные функции</a>
+            <a class="menu-link" href="#charts">20 диаграмм</a>
+          </div>
+          <div class="bar__col">
+            <p class="body-s">Покупка</p>
+            <a class="menu-link" href="#buy">Цена</a>
+            <a class="menu-link" href="#faq">Вопросы и&nbsp;ответы</a>
+            <a class="menu-link" href="#author">Об&nbsp;авторе</a>
+          </div>
+          <div class="bar__offer">
+            <p class="title-l">290 ₽ один раз</p>
+            <p class="body-m">Без&nbsp;подписки. Цена до&nbsp;31&nbsp;декабря, с&nbsp;1&nbsp;января&nbsp;– 490&nbsp;₽. Файл установки придёт на&nbsp;почту.</p>
+            <a class="btn" href="#buy" aria-label="Купить за 290 ₽"><span class="btn__p">Купить за <s class="btn__old">490&nbsp;₽</s> 290&nbsp;₽</span> <span class="btn__arr" aria-hidden="true">→</span></a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <!-- 1. Обещание и колесо фишек (карта секций: hero) -->
+  <section id="hero">
+    <div class="hero__text">
+      <h1 class="hero__title display-xl" data-reveal="fade"><span>Тот же <svg class="hero__mark" id="heroMark" aria-hidden="true"><use href="#mark"/></svg>PowerPoint,</span> <span>только удобнее</span></h1>
+      <div class="hero__lead">
+        <p class="hero__sub body-l" data-reveal="fade" data-reveal-delay="0.1">Для&nbsp;тех, кто выравнивает всё до&nbsp;пикселя, собирает сложные графики и&nbsp;знает, сколько времени занимают «небольшие правки».</p>
+        <p class="hero__tools" data-reveal="fade" data-reveal-delay="0.15" aria-label="Перейти к демонстрации"><a class="hero__chip" href="#features" data-go="grid">сетка</a> <a class="hero__chip" href="#features" data-go="units">мм и&nbsp;px</a> <a class="hero__chip" href="#features" data-go="measure">замер на&nbsp;Alt</a> <a class="hero__chip" href="#features" data-go="radius">радиус числом</a> <a class="hero__chip" href="#features" data-go="styles">стили</a> <a class="hero__chip" href="#features" data-go="hyph">переносы</a> <a class="hero__chip" href="#features" data-go="diagrams">20 диаграмм</a></p>
+      </div>
+      <div class="hero__buy" data-reveal="fade" data-reveal-delay="0.2">
+        <a class="btn" href="#buy" aria-label="Купить за 290 ₽"><span class="btn__p">Купить за <s class="btn__old">490&nbsp;₽</s> 290&nbsp;₽</span> <span class="btn__arr" aria-hidden="true">→</span></a>
+        <p class="body-m muted">Для&nbsp;PowerPoint на&nbsp;Windows. До&nbsp;31&nbsp;декабря&nbsp;– 290&nbsp;₽, с&nbsp;1&nbsp;января&nbsp;– 490&nbsp;₽. Установщик придёт на&nbsp;почту.</p>
+      </div>
+    </div>
+    <div class="wheel" id="wheel" aria-label="Что умеет SlideStitch: восемь главных функций">
+      <div class="wheel__hub" id="hub"></div>
+    </div>
+  </section>
+
+  <!-- 2. О плагине: что делает SlideStitch – абзац, под ним обзор между словами «Как это» / «работает» (карта секций: tab) -->
+  <section id="tab">
+    <h2 class="visually-hidden">О&nbsp;плагине</h2>
+    <p class="tab__text title-l" data-reveal="lines">Каждый день мы&nbsp;тратим время на&nbsp;выравнивание объектов, оформление графиков и&nbsp;бесконечные правки. SlideStitch&nbsp;– плагин для&nbsp;PowerPoint, который помогает с&nbsp;этой работой. С&nbsp;ним можно проверить отступы, показать рост выручки на&nbsp;графике и&nbsp;заменить фирменный цвет сразу во&nbsp;всей презентации.</p>
+    <div class="tab__row" data-reveal="fade">
+      <span class="tab__word display-m" aria-hidden="true">Как&nbsp;это</span>
+      <button class="tab__video" id="tabVideo" type="button" aria-haspopup="dialog" aria-label="Смотреть обзор SlideStitch">
+        <span class="tab__media">
+          <video muted loop playsinline preload="none" poster="assets/video/promo.jpg" data-src="assets/video/promo.mp4" aria-hidden="true"></video>
+          <span class="sel-frame" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+        </span>
+        <span class="tab__cap body-s" aria-hidden="true"><span class="tab__play"><svg viewBox="0 0 10 12"><path d="M0 0l10 6-10 6z"/></svg>Обзор SlideStitch</span><span>0:46</span></span>
+      </button>
+      <span class="tab__word display-m" aria-hidden="true">работает</span>
+    </div>
+  </section>
+
+  <!-- 3. Интерактивное демо: нарисованная лента, наведение объясняет кнопку (карта секций: features) -->
+  <section id="features" data-surface="dark">
+    <div class="ft__head">
+      <p class="tag ui" data-reveal="fade"><svg class="tag__cur" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3l14 8.2-6.2 1.5L9.6 19z"/></svg>Лента<span class="sel-frame sel-frame--tag" aria-hidden="true" data-reveal="frame"><i></i><i></i><i></i><i></i></span></p>
+      <h2 class="display-l display-l--two" data-reveal="lines"><span>Можете уже</span><span>понажимать</span></h2>
+      <p class="body-m" data-reveal="fade" data-reveal-delay="0.1">Наведите курсор на&nbsp;инструмент или&nbsp;нажмите на&nbsp;него. Рядом появится подсказка, а&nbsp;для основных функций мы&nbsp;покажем пример прямо на&nbsp;слайде.</p>
+    </div>
+    <div class="win" id="win" data-reveal="fade" data-reveal-delay="0.2">
+      <div class="win__tabs ribbon-tabs" aria-hidden="true"><span>Файл</span><span>Главная</span><span>Вставка</span><span>Конструктор</span><span>Переходы</span><span>Анимация</span><span>Показ слайдов</span><span>Рецензирование</span><span>Вид</span><b>SlideStitch</b></div>
+      <div class="rb ribbon" id="rb" role="toolbar" aria-label="Вкладка SlideStitch">
+        <div class="rb-g">
+          <div class="rb-g__in">
+            <button class="rb-b is-l" type="button" data-f="grid" data-main data-tip="Колонки, строки и квадратная сетка: количество, ширина, поля и промежутки – числом, в мм или px. У каждого макета своя сетка."><img src="assets/img/ribbon/gridsetup.png" alt=""><span>Настроить сетку</span></button>
+            <div class="rb-col">
+              <button class="rb-b" type="button" data-f="grid" data-name="Сетка, Alt+G" data-tip="Показать или спрятать сетку макета. Как Layout grid в Figma: фигуры прилипают к колонкам, а заливка видна только на экране – в показ и PDF не попадает."><img src="assets/img/ribbon/gridshow.png" alt=""><span>Сетка</span></button>
+              <button class="rb-b dd" type="button" data-f="units" data-main data-name="Единицы" data-tip="В чём показывать размеры: мм – как в PowerPoint, px – как в Figma. Все поля SlideStitch, замер и сетка сразу переходят на них."><img src="assets/img/ribbon/units.png" alt=""><span>Единицы: px</span></button>
+              <button class="rb-b dd" type="button" data-f="units" data-name="Фрейм" data-tip="Сколько пикселей в ширине слайда, как ширина фрейма в Figma. От этого числа считаются все px: 16 px здесь – те же 16 px, что в макете."><img src="assets/img/ribbon/frame.png" alt=""><span>Фрейм: 1920</span></button>
+            </div>
+            <div class="rb-col" data-fit="1">
+              <button class="rb-b" type="button" data-name="Не листать колесом" data-tip="Когда слайд увеличен, колесо прокручивает его, но на краю не перелистывает на соседний слайд."><img src="assets/img/ribbon/noflip.png" alt=""><span>Не листать</span></button>
+              <button class="rb-b" type="button" data-name="Зум к курсору" data-tip="Ctrl + колесо или щипок на тачпаде приближает к точке под курсором, как в Figma, а не к середине окна."><img src="assets/img/ribbon/zoomcursor.png" alt=""><span>Зум</span></button>
+              <button class="rb-b dd" type="button" data-name="При запуске" data-tip="Какие режимы включать сами, когда открываете PowerPoint: не листать, зум, замер на Alt, держать радиус, текст без полей."><img src="assets/img/ribbon/modes.png" alt=""><span>При запуске</span></button>
+            </div>
+          </div>
+          <p class="rb-g__n">Холст</p>
+        </div>
+        <div class="rb-g">
+          <div class="rb-g__in">
+            <button class="rb-b is-l dd" type="button" data-f="measure" data-main data-tip="Выделите объект, зажмите Alt и наведите на другой – появятся расстояния между ними. Без наведения – до краёв слайда. Стрелки с Alt доводят до целого."><img src="assets/img/ribbon/measure.png" alt=""><span>Замер на&nbsp;Alt</span></button>
+            <div class="rb-col">
+              <button class="rb-b rb-e" type="button" data-f="spacing" data-main data-name="Между" data-tip="Выделите два объекта или больше – здесь появится расстояние между ними. Введите новое и нажмите Enter: все встанут ровно."><span>Между</span><span class="rb-in">24</span></button>
+              <span class="rb-row">
+                <button class="rb-b is-i" type="button" data-f="spacing" aria-label="Зазор −1" data-name="Зазор −1" data-tip="Расстояние между выделенными – на единицу меньше. С Shift – на 10."><img src="assets/img/ribbon/minus.png" alt=""></button>
+                <button class="rb-b is-i" type="button" data-f="spacing" aria-label="Зазор +1" data-name="Зазор +1" data-tip="Расстояние между выделенными – на единицу больше. С Shift – на 10."><img src="assets/img/ribbon/plus.png" alt=""></button>
+                <button class="rb-b is-i" type="button" data-f="spacing" aria-label="В ряд" data-name="В ряд" data-tip="Объекты стоят в ряд, слева направо. Обычно направление определяется само, кнопка – если угадано неверно."><img src="assets/img/ribbon/gaph.png" alt=""></button>
+                <button class="rb-b is-i" type="button" data-f="spacing" aria-label="В столбик" data-name="В столбик" data-tip="Объекты стоят в столбик, сверху вниз. Обычно направление определяется само, кнопка – если угадано неверно."><img src="assets/img/ribbon/gapv.png" alt=""></button>
+              </span>
+              <button class="rb-b" type="button" data-name="Внутри плашки" data-tip="Отступы от краёв плашки до текста или объекта на ней: сверху, снизу, слева и справа – числом."><img src="assets/img/ribbon/pad.png" alt=""><span>Внутри</span></button>
+            </div>
+          </div>
+          <p class="rb-g__n">Расстановка</p>
+        </div>
+        <div class="rb-g">
+          <div class="rb-g__in">
+            <div class="rb-col">
+              <button class="rb-b rb-e" type="button" data-f="units" data-name="Ширина" data-tip="Ширина в мм или px, встанет на целые. Можно считать прямо в поле: 120+24, (1920-48)/4, 10 мм + 24 px."><span>Ширина</span><span class="rb-in">468</span></button>
+              <button class="rb-b rb-e" type="button" data-f="units" data-name="Высота" data-tip="Высота так же: +8, -8, *2 – от нынешней высоты каждого выделенного объекта."><span>Высота</span><span class="rb-in">480</span></button>
+              <button class="rb-b" type="button" data-name="Пропорции" data-tip="Меняете ширину – высота меняется вместе с ней, и наоборот."><span>Пропорции</span></button>
+            </div>
+          </div>
+          <p class="rb-g__n">Размер, px</p>
+        </div>
+        <div class="rb-g">
+          <div class="rb-g__in">
+            <button class="rb-b is-l dd" type="button" data-f="radius" data-name="Скругление" data-tip="Готовые радиусы, пилюля, вложенные по внешней плашке – и скругление всех сложных фигур на слайде или во всей презентации."><img src="assets/img/ribbon/presets.png" alt=""><span>Скругление</span></button>
+            <div class="rb-col">
+              <button class="rb-b rb-e" type="button" data-f="radius" data-main data-name="Радиус" data-tip="Радиус в мм или px, а не в процентах. Скругляет и сложные фигуры: объединённые, звёзды, стрелки, картинки – даже внутри групп."><img src="assets/img/ribbon/radius.png" alt=""><span>Радиус</span><span class="rb-in">48</span></button>
+              <span class="rb-row">
+                <button class="rb-b is-i" type="button" data-f="radius" aria-label="Радиус −1" data-name="Радиус −1" data-tip="Радиус выделенных плашек – на единицу меньше."><img src="assets/img/ribbon/minus.png" alt=""></button>
+                <button class="rb-b is-i" type="button" data-f="radius" aria-label="Радиус +1" data-name="Радиус +1" data-tip="Радиус выделенных плашек – на единицу больше."><img src="assets/img/ribbon/plus.png" alt=""></button>
+              </span>
+              <button class="rb-b" type="button" data-f="radius" data-name="Держать радиус" data-tip="Скруглённые плашки сохраняют радиус, как их ни растягивай. Без этого PowerPoint меняет скругление вместе с размером."><img src="assets/img/ribbon/keep.png" alt=""><span>Держать</span></button>
+            </div>
+          </div>
+          <p class="rb-g__n">Форма</p>
+        </div>
+        <div class="rb-g">
+          <div class="rb-g__in">
+            <button class="rb-b is-l" type="button" data-f="styles" data-main data-tip="Стили текста презентации: шрифт, размер, жирность, трекинг, интервалы, маркеры. Щелчок по стилю – применить к выделенному."><img src="assets/img/ribbon/styles.png" alt=""><span>Стиль текста</span></button>
+            <button class="rb-b is-l" type="button" data-f="styles" data-tip="Палитра презентации, как в Figma. Поменяли цвет – «Обновить везде» перекрасит весь файл, отмена – одним Ctrl+Z."><img src="assets/img/ribbon/colors.png" alt=""><span>Стили цвета</span></button>
+            <div class="rb-col" data-fit="4">
+              <button class="rb-b dd" type="button" data-f="hyph" data-main data-name="Переносы" data-tip="Мягкие переносы для русских и английских слов: дефис появляется, только где слово рвётся. Меняете текст или ширину блока – переносы расставляются заново."><img src="assets/img/ribbon/hyph.png" alt=""><span>Переносы</span></button>
+              <button class="rb-b dd" type="button" data-f="hyph" data-name="Висячие предлоги" data-tip="Неразрывный пробел после коротких предлогов и союзов, «12 %» не рвётся. На выделенное, на весь слайд или на всю презентацию."><img src="assets/img/ribbon/nbsp.png" alt=""><span>Предлоги</span></button>
+              <button class="rb-b dd" type="button" data-name="Без полей текста" data-tip="Убирает внутренние поля текстового блока: текст стоит ровно по краю рамки, а не в 2,5 мм от неё."><img src="assets/img/ribbon/margins.png" alt=""><span>Без полей</span></button>
+            </div>
+          </div>
+          <p class="rb-g__n">Текст</p>
+        </div>
+        <div class="rb-g">
+          <div class="rb-g__in">
+            <div class="rb-col" data-fit="5">
+              <button class="rb-b dd" type="button" data-f="diagrams" data-main data-name="Круговые" data-tip="Радиальная, кольца, роза, KPI – из обычных фигур. Данные – во встроенной таблице PowerPoint."><img src="assets/img/ribbon/radialgallery.png" alt=""><span>Круговые</span></button>
+              <button class="rb-b dd" type="button" data-f="diagrams" data-name="Доли" data-tip="Вафля, пиктограмма, площади, Венн, пузыри, Мекко: «58 % родителей» – сотней клеток или человечками."><img src="assets/img/ribbon/sharegallery.png" alt=""><span>Доли</span></button>
+              <button class="rb-b dd" type="button" data-f="diagrams" data-name="Сравнение" data-tip="Буллет, леденцы, гантели, пирамида: план и факт, рейтинг, было и стало, две группы."><img src="assets/img/ribbon/comparegallery.png" alt=""><span>Сравнение</span></button>
+            </div>
+            <div class="rb-col" data-fit="5">
+              <button class="rb-b dd" type="button" data-f="diagrams" data-name="Время" data-tip="Таймлайн, Гант, спираль и поток."><img src="assets/img/ribbon/timegallery.png" alt=""><span>Время</span></button>
+              <button class="rb-b dd" type="button" data-f="diagrams" data-name="Связи" data-tip="Санкей и дуговая диаграмма: потоки по этапам и связи между узлами."><img src="assets/img/ribbon/flowgallery.png" alt=""><span>Связи</span></button>
+              <span class="rb-row">
+                <button class="rb-b is-i" type="button" data-f="diagrams" aria-label="Настроить" data-name="Настроить" data-tip="Тип, цвета, отверстие, зазор, скругление, ячейки и числа выделенной диаграммы."><img src="assets/img/ribbon/radialsetup.png" alt=""></button>
+                <button class="rb-b is-i" type="button" data-f="diagrams" aria-label="Данные" data-name="Данные" data-tip="Таблица с данными диаграммы. Поменяли число, сдвинули или растянули – диаграмма перерисуется сама."><img src="assets/img/ribbon/radialdata.png" alt=""></button>
+              </span>
+            </div>
+          </div>
+          <p class="rb-g__n">Диаграммы</p>
+        </div>
+        <div class="rb-g">
+          <div class="rb-g__in">
+            <div class="rb-col" data-fit="3">
+              <button class="rb-b" type="button" data-name="Подписи" data-tip="Главные цифры графика – жирным, остальные тише; один ряд – цветом, названия – прямо у линий."><img src="assets/img/ribbon/labels.png" alt=""><span>Подписи</span></button>
+              <button class="rb-b" type="button" data-name="Столбцы" data-tip="Скруглённые столбцы и полосы: радиус в мм или px и какие углы скруглять."><img src="assets/img/ribbon/bars.png" alt=""><span>Столбцы</span></button>
+              <button class="rb-b" type="button" data-f="change" data-main data-name="Изменение" data-tip="Пунктирная скобка с плашкой «+268 %» между любыми столбцами или точками: в процентах, разницей или ростом в год. Настроили – «Сделать стилем по умолчанию»."><img src="assets/img/ribbon/change.png" alt=""><span>Изменение</span></button>
+            </div>
+          </div>
+          <p class="rb-g__n">График</p>
+        </div>
+        <div class="rb-g">
+          <div class="rb-g__in">
+            <div class="rb-col" data-fit="2">
+              <button class="rb-b" type="button" data-name="ТЗ из Word" data-tip="Выберите .docx с ТЗ – текст разобьётся по слайдам. Щелчок по абзацу ставит его в выделенную плашку, «Разложить по слайдам» – всё сразу."><img src="assets/img/ribbon/brief.png" alt=""><span>ТЗ из&nbsp;Word</span></button>
+              <button class="rb-b" type="button" data-name="Правки" data-tip="Правки из Word, из текста («5 слайд: увеличить заголовок») или из комментариев – чек-листом по слайдам."><img src="assets/img/ribbon/edits.png" alt=""><span>Правки</span></button>
+            </div>
+          </div>
+          <p class="rb-g__n">Контент</p>
+        </div>
+      </div>
+      <div class="ws">
+        <aside class="pane" aria-label="Что делает кнопка">
+          <div class="pane__tip" id="rbTip" role="status">
+            <p class="pane__name pane-title"><img src="assets/img/ribbon/gridsetup.png" alt=""><b>Настроить сетку</b></p>
+            <p class="pane__text pane-text">Колонки, строки и&nbsp;квадратная сетка: количество, ширина, поля и&nbsp;промежутки&nbsp;– числом, в&nbsp;мм или px. У&nbsp;каждого макета своя сетка.</p>
+          </div>
+          <div class="pane__foot body-s"><p>На&nbsp;слайде&nbsp;– <b id="stageName"></b></p><span class="prog" aria-hidden="true"><i id="stageProg"></i></span></div>
+        </aside>
+        <div class="ws__stage"><div class="slide" id="stageSlide" aria-hidden="true"></div></div>
+        <aside class="fm body-s" id="ftMenu" aria-hidden="true"></aside>
+      </div>
+      <svg class="rb-cur" id="rbCur" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3l14 8.2-6.2 1.5L9.6 19z"/></svg>
+    </div>
+  </section>
+
+  <!-- 4. Главные фишки крупно: «Изменение» и дальше по списку владельца, формат «Изменения», переключатель из панели надстройки, стороны чередуются (карта секций: keys) -->
+  <section id="keys" data-surface="dark" aria-labelledby="keysTitle">
+    <h2 class="visually-hidden" id="keysTitle">Главные функции</h2>
+    <p class="tag tag--start ui" data-reveal="fade"><svg class="tag__cur" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3l14 8.2-6.2 1.5L9.6 19z"/></svg>Главное<span class="sel-frame sel-frame--tag" aria-hidden="true" data-reveal="frame"><i></i><i></i><i></i><i></i></span></p>
+    <article class="chg" id="change">
+      <div class="chg__text">
+        <h3 class="title-l" data-reveal="lines">А&nbsp;на сколько мы&nbsp;выросли?</h3>
+        <p class="body-m" data-reveal="fade">Выберите на&nbsp;графике два столбца или&nbsp;две точки. SlideStitch посчитает разницу и&nbsp;подпишет её&nbsp;на слайде. Покажите изменение в&nbsp;процентах, в&nbsp;числах или&nbsp;сразу в&nbsp;обоих форматах. Оформление можно сохранить для&nbsp;следующего отчёта.</p>
+        <div class="seg ui" id="chgSeg" role="radiogroup" aria-label="Что писать в&nbsp;плашке" data-reveal="fade">
+          <button type="button" role="radio" aria-checked="true">%</button><button type="button" role="radio" aria-checked="false">Разница</button><button type="button" role="radio" aria-checked="false">Обе</button><button type="button" role="radio" aria-checked="false">В&nbsp;год</button>
+        </div>
+      </div>
+      <figure class="chg__fig" data-reveal="fade"><div class="chg__slide" id="chgSlide" aria-hidden="true"></div></figure>
+    </article>
+    <article class="chg chg--flip" id="grid">
+      <div class="chg__text">
+        <h3 class="title-l" data-reveal="lines">Та самая сетка из&nbsp;Figma</h3>
+        <p class="body-m" data-reveal="fade">Задайте число колонок, поля и&nbsp;расстояние между колонками. Фигуры будут прилипать к&nbsp;направляющим. Для&nbsp;каждого макета можно настроить свою сетку. Нажмите Alt+G, чтобы скрыть или&nbsp;показать сетку.</p>
+        <div class="seg ui" role="radiogroup" aria-label="Колонки" data-reveal="fade"><button type="button" role="radio" aria-checked="true">Растянуть</button><button type="button" role="radio" aria-checked="false">Слева</button><button type="button" role="radio" aria-checked="false">По&nbsp;центру</button><button type="button" role="radio" aria-checked="false">Справа</button></div>
+      </div>
+      <figure class="chg__fig" data-reveal="fade"><div class="chg__slide" data-k="grid" aria-hidden="true"></div></figure>
+    </article>
+    <article class="chg" id="units">
+      <div class="chg__text">
+        <h3 class="title-l" data-reveal="lines">Можно в&nbsp;пикселях? Можно.</h3>
+        <p class="body-m" data-reveal="fade">Переключайтесь между миллиметрами и&nbsp;пикселями. Допустим, на&nbsp;четыре карточки есть 1920 пикселей, из&nbsp;них 48 уйдут на&nbsp;промежутки. Введите (1920-48)/4 прямо в&nbsp;поле ширины. Получится 468 пикселей. Калькулятор можно закрыть.</p>
+        <div class="seg ui" role="radiogroup" aria-label="Единицы" data-reveal="fade"><button type="button" role="radio" aria-checked="true">мм</button><button type="button" role="radio" aria-checked="false">px</button></div>
+      </div>
+      <figure class="chg__fig" data-reveal="fade"><div class="chg__slide" data-k="units" aria-hidden="true"></div></figure>
+    </article>
+    <article class="chg chg--flip" id="measure">
+      <div class="chg__text">
+        <h3 class="title-l" data-reveal="lines">Отступы видны сразу</h3>
+        <p class="body-m" data-reveal="fade">Выделите фигуру, зажмите Alt и&nbsp;наведите курсор на&nbsp;соседнюю. На&nbsp;слайде появится расстояние между ними. Чтобы подвинуть фигуру точнее, используйте Alt и&nbsp;стрелки.</p>
+        <div class="seg ui" role="radiogroup" aria-label="Клавиши" data-reveal="fade"><button type="button" role="radio" aria-checked="false">Без Alt</button><button type="button" role="radio" aria-checked="true">Alt</button><button type="button" role="radio" aria-checked="false">Alt + →</button></div>
+      </div>
+      <figure class="chg__fig" data-reveal="fade"><div class="chg__slide" data-k="measure" aria-hidden="true"></div></figure>
+    </article>
+    <article class="chg" id="radius">
+      <div class="chg__text">
+        <h3 class="title-l" data-reveal="lines">Карточка шире, радиус тот же</h3>
+        <p class="body-m" data-reveal="fade">Задайте одинаковый радиус нескольким фигурам и&nbsp;включите «Держать радиус». Теперь можно менять высоту и&nbsp;ширину карточек. Скругления сохранятся даже у&nbsp;стрелок, объединённых фигур и&nbsp;собственных контуров.</p>
+        <div class="seg ui" role="radiogroup" aria-label="Радиус" data-reveal="fade"><button type="button" role="radio" aria-checked="false">0</button><button type="button" role="radio" aria-checked="false">4&nbsp;мм</button><button type="button" role="radio" aria-checked="true">8&nbsp;мм</button><button type="button" role="radio" aria-checked="false">10&nbsp;мм</button></div>
+      </div>
+      <figure class="chg__fig" data-reveal="fade"><div class="chg__slide" data-k="radius" aria-hidden="true"></div></figure>
+    </article>
+    <article class="chg chg--flip" id="styles">
+      <div class="chg__text">
+        <h3 class="title-l" data-reveal="lines">«А&nbsp;давайте попробуем другой синий»</h3>
+        <p class="body-m" data-reveal="fade">Даже если в&nbsp;презентации 80 слайдов. Поменяйте цвет в&nbsp;палитре и&nbsp;нажмите «Обновить везде». Палитру и&nbsp;стили текста можно сохранить и&nbsp;передать коллегам.</p>
+        <div class="seg ui" role="radiogroup" aria-label="Вкладка панели «Стили»" data-reveal="fade"><button type="button" role="radio" aria-checked="false">Текст</button><button type="button" role="radio" aria-checked="true">Цвета</button></div>
+      </div>
+      <figure class="chg__fig" data-reveal="fade"><div class="chg__slide" data-k="styles" aria-hidden="true"></div></figure>
+    </article>
+    <article class="chg" id="hyph">
+      <div class="chg__text">
+        <h3 class="title-l" data-reveal="lines">Текст сам подстроится под&nbsp;ширину блока</h3>
+        <p class="body-m" data-reveal="fade">Сузили колонку или&nbsp;добавили пару слов? SlideStitch заново расставит переносы и&nbsp;проследит, чтобы короткие предлоги остались рядом со&nbsp;следующим словом. Переносы работают на&nbsp;русском и&nbsp;английском.</p>
+        <div class="seg ui" role="group" aria-label="Кнопки ленты" data-reveal="fade"><button type="button" aria-pressed="true">Висячие предлоги</button><button type="button" aria-pressed="true">Переносы</button></div>
+      </div>
+      <figure class="chg__fig" data-reveal="fade"><div class="chg__slide" data-k="hyph" aria-hidden="true"></div></figure>
+    </article>
+  </section>
+
+  <!-- 5. Диаграммы: 20 из фигур по галереям ленты (карта секций: charts) -->
+  <section id="charts" data-surface="dark">
+    <div class="ch__head">
+      <p class="tag tag--start ui" data-reveal="fade"><svg class="tag__cur" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3l14 8.2-6.2 1.5L9.6 19z"/></svg>Диаграммы<span class="sel-frame sel-frame--tag" aria-hidden="true" data-reveal="frame"><i></i><i></i><i></i><i></i></span></p>
+      <h2 class="display-l" data-reveal="lines"><span>20 новых способов</span><span>показать данные</span></h2>
+      <p class="body-l" data-reveal="fade">Сравните план и&nbsp;факт, покажите движение денег или&nbsp;объясните, что&nbsp;изменилось за&nbsp;год. Выберите диаграмму и&nbsp;заполните встроенную таблицу. SlideStitch построит диаграмму из&nbsp;обычных фигур PowerPoint. Когда придут новые цифры, обновите их&nbsp;в таблице&nbsp;– и&nbsp;плагин перестроит диаграмму.</p>
+    </div>
+    <div class="ch__gal">
+      <div class="ch__fam" role="group" aria-label="Галереи ленты" data-reveal="stagger">
+        <button class="ch__chip ui" type="button" aria-pressed="true" data-f="">Все 20</button>
+        <button class="ch__chip ui" type="button" aria-pressed="false" data-f="Круговые">Круговые 4</button>
+        <button class="ch__chip ui" type="button" aria-pressed="false" data-f="Доли">Доли 6</button>
+        <button class="ch__chip ui" type="button" aria-pressed="false" data-f="Сравнение">Сравнение 4</button>
+        <button class="ch__chip ui" type="button" aria-pressed="false" data-f="Время">Время 4</button>
+        <button class="ch__chip ui" type="button" aria-pressed="false" data-f="Связи">Связи 2</button>
+      </div>
+      <div class="ch__grid" id="chGrid"></div>
+    </div>
+  </section>
+
+  <!-- 6. Работа с текстом и правками: две карточки с иконками ленты «ТЗ из Word» и «Правки», без своих сцен (карта секций: edits) -->
+  <section id="edits" aria-labelledby="editsTitle">
+    <h2 class="visually-hidden" id="editsTitle">Работа с&nbsp;текстом и&nbsp;правками</h2>
+    <div class="ed__list" data-reveal="stagger">
+      <article class="ed__card"><img src="assets/img/ribbon/brief.png" width="96" height="96" alt=""><h3 class="title-m">Вам прислали 30 страниц в&nbsp;Word</h3><p class="body-m">Откройте ТЗ в&nbsp;SlideStitch. Плагин разобьёт текст по&nbsp;слайдам. Можно разложить всё сразу или&nbsp;выбрать на&nbsp;слайде текстовый блок и&nbsp;щёлкнуть по&nbsp;нужному абзацу в&nbsp;ТЗ.</p></article>
+      <article class="ed__card"><img src="assets/img/ribbon/edits.png" width="96" height="96" alt=""><h3 class="title-m">«И&nbsp;ещё несколько небольших правок»</h3><p class="body-m">Вставьте список из&nbsp;переписки, загрузите документ Word или&nbsp;соберите комментарии из&nbsp;презентации. SlideStitch разложит правки по&nbsp;слайдам и&nbsp;составит чек-лист.</p></article>
+    </div>
+  </section>
+
+  <!-- 7. Снятие возражений: заказчику надстройка не нужна; данные, стили, режимы, требования (карта секций: safe) -->
+  <section id="safe">
+    <div class="sf__head">
+      <p class="tag tag--start ui" data-reveal="fade"><svg class="tag__cur" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3l14 8.2-6.2 1.5L9.6 19z"/></svg>Совместимость<span class="sel-frame sel-frame--tag" aria-hidden="true" data-reveal="frame"><i></i><i></i><i></i><i></i></span></p>
+      <h2 class="display-m" data-reveal="lines">Заказчику SlideStitch не&nbsp;нужен</h2>
+      <p class="body-l" data-reveal="fade">Вы&nbsp;отправляете обычный файл PowerPoint. Заказчик сможет поправить текст, передвинуть фигуры и&nbsp;изменить цвета. Устанавливать плагин ему не&nbsp;придётся.</p>
+      <p class="sf__req body-m" data-reveal="fade">Работает в&nbsp;Windows: PowerPoint 2016, 2019, 2021, 2024 и&nbsp;Microsoft&nbsp;365.</p>
+    </div>
+    <div class="sf__list" data-reveal="stagger">
+      <div class="sf__it"><h3 class="title-m">Диаграммы можно править вручную</h3><p class="body-m">Столбцы, линии и&nbsp;подписи остаются обычными объектами PowerPoint.</p></div>
+      <div class="sf__it"><h3 class="title-m">Можно работать без&nbsp;интернета</h3><p class="body-m">Данные для&nbsp;диаграмм хранятся в&nbsp;таблице внутри презентации.</p></div>
+      <div class="sf__it"><h3 class="title-m">Стили сохраняются в&nbsp;презентации</h3><p class="body-m">Палитру и&nbsp;стили текста можно перенести в&nbsp;другой проект через файл стилей.</p></div>
+      <div class="sf__it"><h3 class="title-m">Вы&nbsp;решаете, что&nbsp;включить</h3><p class="body-m">Выберите, какие инструменты будут активны при&nbsp;запуске PowerPoint.</p></div>
+    </div>
+  </section>
+
+  <!-- 7. Об авторе: кто сделал SlideStitch и почему; всё по центру – фото-карточка, подпись, заголовок (карта секций: author) -->
+  <section id="author">
+    <p class="tag ui" data-reveal="fade"><svg class="tag__cur" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3l14 8.2-6.2 1.5L9.6 19z"/></svg>Об&nbsp;авторе<span class="sel-frame sel-frame--tag" aria-hidden="true" data-reveal="frame"><i></i><i></i><i></i><i></i></span></p>
+    <figure class="au__photo" data-reveal="fade">
+      <span class="au__media"><img src="assets/img/author.webp" width="1080" height="1440" alt="Данияр, автор SlideStitch"><span class="sel-frame sel-frame--rot" aria-hidden="true" data-reveal="frame"><i></i><i></i><i></i><i></i></span></span>
+    </figure>
+    <h2 class="au__title display-l" data-reveal="lines">Привет, я&nbsp;Данияр</h2>
+    <div class="au__text">
+      <p class="body-l" data-reveal="fade">Больше шести лет я&nbsp;делаю презентации. Сейчас работаю дизайнером в&nbsp;Капиталбанке, одном из&nbsp;крупнейших частных банков Узбекистана.</p>
+      <p class="body-l" data-reveal="fade" data-reveal-delay="0.1">Когда каждый день выравниваешь отступы на&nbsp;глаз и&nbsp;пересчитываешь радиусы скруглений, рано или&nbsp;поздно хочется это&nbsp;автоматизировать. Я&nbsp;начал с&nbsp;небольших инструментов для&nbsp;себя. Со&nbsp;временем из&nbsp;них вырос SlideStitch.</p>
+    </div>
+    <div class="au__work" data-reveal="fade">
+      <p class="body-s muted">Делал презентации для</p>
+      <ul class="au__clients title-l"><li>МТС</li><li>S7</li><li>RM Rail</li><li>SFI</li><li>Совкомбанк</li></ul>
+    </div>
+  </section>
+
+  <!-- 9. Покупка: Windows / Mac, цена, что входит (карта секций: buy) -->
+  <section id="buy" class="section--dark" data-surface="dark">
+    <div class="by__head">
+      <p class="tag ui" data-reveal="fade"><svg class="tag__cur" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3l14 8.2-6.2 1.5L9.6 19z"/></svg>Цена<span class="sel-frame sel-frame--tag" aria-hidden="true" data-reveal="frame"><i></i><i></i><i></i><i></i></span></p>
+      <h2 class="display-l" data-reveal="lines">Один раз купили. Пользуетесь.</h2>
+      <div class="seg ui" role="tablist" aria-label="Платформа" data-reveal="fade"><button type="button" role="tab" id="byTabWin" aria-selected="true" aria-controls="byWin">Windows</button><button type="button" role="tab" id="byTabMac" aria-selected="false" aria-controls="byMac" tabindex="-1">Mac</button></div>
+    </div>
+    <div class="by__card" data-reveal="fade">
+      <div class="by__panel is-on" id="byWin" role="tabpanel" aria-labelledby="byTabWin">
+        <div class="by__price">
+          <p class="display-l">290&nbsp;₽</p>
+          <p class="body-l">Все инструменты SlideStitch для&nbsp;Windows. Без&nbsp;подписки и&nbsp;ежемесячных платежей.</p>
+          <p class="body-m by__soon">Цена действует до&nbsp;31&nbsp;декабря, с&nbsp;1&nbsp;января&nbsp;– 490&nbsp;₽.</p>
+          <a class="btn" href="#buy" aria-label="Купить за 290 ₽"><span class="btn__p">Купить за <s class="btn__old">490&nbsp;₽</s> 290&nbsp;₽</span> <span class="btn__arr" aria-hidden="true">→</span></a>
+          <p class="body-s by__note">Установщик придёт на&nbsp;почту. Если плагин вам не&nbsp;подойдёт, напишите мне в&nbsp;течение 7 дней с&nbsp;момента покупки. Я&nbsp;верну полную сумму.</p>
+          <a class="by__how ui" href="#faq-install" data-open="faq-install">Как установить SlideStitch</a>
+        </div>
+        <ul class="by__plate body-m">
+          <li>Все инструменты: сетка, мм и&nbsp;px, замер, скругление, стили, переносы, 20 диаграмм, «Изменение», ТЗ&nbsp;из&nbsp;Word и&nbsp;правки.</li>
+          <li>PowerPoint 2016, 2019, 2021, 2024 и&nbsp;Microsoft&nbsp;365 на&nbsp;Windows.</li>
+          <li>Оплата через Робокассу, установщик придёт на&nbsp;почту.</li>
+          <li>Купили с&nbsp;телефона&nbsp;– письмо дождётся вас, а&nbsp;установить SlideStitch можно позже на&nbsp;компьютере.</li>
+        </ul>
+      </div>
+      <div class="by__panel" id="byMac" role="tabpanel" aria-labelledby="byTabMac">
+        <div class="by__price">
+          <p class="display-l">Скоро</p>
+          <p class="body-l">Версия для&nbsp;Mac в&nbsp;разработке. О&nbsp;выходе расскажу в&nbsp;Telegram-канале.</p>
+          <a class="btn" href="#buy" data-tg>Telegram-канал <span class="btn__arr" aria-hidden="true">→</span></a>
+        </div>
+        <!-- Mac «в работе»: слайд-заготовка, курсор ставит фигуру, замер показывает зазор, стежок дошивается (приём wip) -->
+        <figure class="by__ill" aria-hidden="true">
+          <div class="wip" id="byWip">
+            <i class="wip__t"></i><i class="wip__l"></i><i class="wip__l wip__l--2"></i>
+            <i class="wip__a"></i><i class="wip__slot"></i>
+            <span class="wip__b"><span class="sel"><i></i><i></i><i></i><i></i></span></span>
+            <i class="wip__m"></i><span class="wip__lab">8&nbsp;мм</span>
+            <i class="wip__seam"></i>
+            <svg class="wip__cur" viewBox="0 0 24 24"><path d="M5 3l14 8.2-6.2 1.5L9.6 19z"/></svg>
+          </div>
+        </figure>
+      </div>
+    </div>
+  </section>
+  <!-- 10. Вопросы и ответы перед покупкой: аккордеон на details, работает без JS (карта секций: faq) -->
+  <section id="faq">
+    <div class="fq__head">
+      <p class="tag tag--start ui" data-reveal="fade"><svg class="tag__cur" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3l14 8.2-6.2 1.5L9.6 19z"/></svg>Перед покупкой<span class="sel-frame sel-frame--tag" aria-hidden="true" data-reveal="frame"><i></i><i></i><i></i><i></i></span></p>
+      <h2 class="display-m" data-reveal="lines">Вопросы и&nbsp;ответы</h2>
+    </div>
+    <div class="fq__list" data-reveal="stagger">
+      <details class="fq__it" id="faq-install" open>
+        <summary class="title-m">Как установить SlideStitch?<svg class="fq__ico" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3v14M3 10h14"/></svg></summary>
+        <div class="fq__a body-m"><p>После оплаты на&nbsp;почту придёт файл SlideStitch-Setup.exe. Запустите его на&nbsp;компьютере с&nbsp;Windows, где стоит PowerPoint. После установки в&nbsp;PowerPoint появится вкладка SlideStitch.</p></div>
+      </details>
+      <details class="fq__it">
+        <summary class="title-m">Почему Windows показывает предупреждение SmartScreen?<svg class="fq__ico" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3v14M3 10h14"/></svg></summary>
+        <div class="fq__a body-m"><p>При&nbsp;запуске установщика Windows может показать предупреждение SmartScreen. Если сомневаетесь, закройте окно и&nbsp;пришлите скриншот на&nbsp;<a href="mailto:hello@slidestitch.ru">hello@slidestitch.ru</a>. Я&nbsp;помогу разобраться.</p></div>
+      </details>
+      <details class="fq__it">
+        <summary class="title-m">Можно вернуть деньги?<svg class="fq__ico" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3v14M3 10h14"/></svg></summary>
+        <div class="fq__a body-m"><p>Да. В&nbsp;течение 7 дней с&nbsp;момента покупки напишите на&nbsp;<a href="mailto:hello@slidestitch.ru">hello@slidestitch.ru</a> и&nbsp;укажите почту, которую использовали при&nbsp;оплате. Я&nbsp;верну полную сумму. Объяснять причину не&nbsp;нужно.</p></div>
+      </details>
+      <details class="fq__it">
+        <summary class="title-m">Письмо с&nbsp;файлом не&nbsp;пришло. Что делать?<svg class="fq__ico" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3v14M3 10h14"/></svg></summary>
+        <div class="fq__a body-m"><p>Проверьте папки «Спам» и&nbsp;«Промоакции»: письмо уходит на&nbsp;адрес, который вы указали при&nbsp;оплате. Если его нет и&nbsp;там, напишите автору&nbsp;– контакты внизу страницы.</p></div>
+      </details>
+      <details class="fq__it">
+        <summary class="title-m">Можно купить с&nbsp;телефона?<svg class="fq__ico" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3v14M3 10h14"/></svg></summary>
+        <div class="fq__a body-m"><p>Да. Письмо с&nbsp;файлом дождётся вас, а&nbsp;установить SlideStitch можно позже на&nbsp;компьютере.</p></div>
+      </details>
+      <details class="fq__it">
+        <summary class="title-m">Есть версия для&nbsp;Mac?<svg class="fq__ico" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3v14M3 10h14"/></svg></summary>
+        <div class="fq__a body-m"><p>Пока в&nbsp;разработке. Когда она выйдет, расскажу в&nbsp;Telegram-канале.</p></div>
+      </details>
+    </div>
+  </section>
+</main>
+
+<!-- 11. Подвал, как у osmo: тёмная карточка на бумаге – слева продукт и покупка, справа разделы меню и связь,
+     ниже реквизиты и документы, внизу название на всю ширину серым (карта секций: footer) -->
+<footer id="footer" data-surface="dark">
+  <div class="fo__card">
+    <div class="fo__top">
+      <div class="fo__brand" data-reveal="fade">
+        <p class="title-l">Чуть меньше работы на&nbsp;каждом слайде.</p>
+        <a class="btn" href="#buy" aria-label="Купить за 290 ₽"><span class="btn__p">Купить за <s class="btn__old">490&nbsp;₽</s> 290&nbsp;₽</span> <span class="btn__arr" aria-hidden="true">→</span></a>
+      </div>
+      <nav class="fo__nav ui" aria-label="Разделы сайта" data-reveal="stagger">
+        <div class="fo__col">
+          <p class="body-s">Продукт</p>
+          <a href="#hero">Что умеет</a><a href="#tab">О&nbsp;плагине</a><a href="#features">Интерактивное демо</a><a href="#keys">Главные функции</a><a href="#charts">20 диаграмм</a>
+        </div>
+        <div class="fo__col">
+          <p class="body-s">Покупка</p>
+          <a href="#buy">Цена</a><a href="#faq">Вопросы и&nbsp;ответы</a><a href="#author">Об&nbsp;авторе</a>
+        </div>
+        <div class="fo__col">
+          <p class="body-s">Связь</p>
+          <a href="#buy" data-tg>Telegram-канал</a><a href="mailto:hello@slidestitch.ru">hello@slidestitch.ru</a>
+        </div>
+      </nav>
+    </div>
+    <div class="fo__legal body-s">
+      <div class="fo__req">
+        <p>Данияр Фамилия, самозанятый (налог на&nbsp;профессиональный доход)</p>
+        <p>ИНН 000000000000</p>
+      </div>
+      <div class="fo__docs">
+        <a href="#footer">Публичная оферта</a><a href="#footer">Политика конфиденциальности</a>
+      </div>
+      <p class="fo__lic">Переносы работают на&nbsp;словарях проекта hyph&#8209;utf8: русский&nbsp;– © 1999–2003 Alexander I.&nbsp;Lebedev, лицензия LPPL&nbsp;1.2; английский&nbsp;– © 1990, 2004, 2005 Gerard D.&nbsp;C.&nbsp;Kuiken.</p>
+      <p class="fo__copy">© 2026 SlideStitch</p>
+    </div>
+    <!-- название на всю ширину: SVG-текст растянут textLength по ширине карточки – это знак, а не текст шкалы (записано в базе) -->
+    <svg class="fo__word" viewBox="0 0 1000 176" aria-hidden="true"><text x="0" y="146" textLength="1000" lengthAdjust="spacingAndGlyphs">SlideStitch</text></svg>
+  </div>
+</footer>
+
+<dialog class="player" id="player" aria-label="Обзор SlideStitch">
+  <div class="player__in">
+    <button class="player__x ui" type="button" id="playerX">Закрыть</button>
+    <video controls muted playsinline preload="none" poster="assets/video/promo.jpg" data-src="assets/video/promo.mp4"></video>
+  </div>
+</dialog>
+
+  <script type="module" src="js/main.js?v=5"></script>
+</body>
+</html>

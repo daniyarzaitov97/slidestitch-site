@@ -1,0 +1,517 @@
+/* Секции: по одному блоку на секцию, в порядке карты из docs/design-system.md. Блок начинается с комментария «NN id».
+   Мобильные правила – в конце блока секции: @media (max-width: 768px) и (max-width: 500px). */
+
+/* 01 hero – обещание и колесо фишек (из concepts/b.html, итерация 6) */
+#hero { display: flex; flex-direction: column; align-items: center; padding-top: var(--space-168); }
+.hero__text { display: flex; flex-direction: column; align-items: center; gap: var(--space-36); padding: 0 var(--page-margin); text-align: center; }
+.hero__title span { display: block; }
+/* знак-стежок между словами: декор, поворачивается от прокрутки (приём wheel) */
+.hero__mark { display: inline-block; width: var(--mark-size); height: var(--mark-size); vertical-align: var(--mark-shift); margin-right: var(--mark-gap); fill: var(--color-accent); }
+.hero__sub { max-width: var(--hero-sub-max); text-wrap: balance; }
+/* подзаголовок и отдельная строка чипов – одна группа (правка владельца 2026-12-10: чипы – самостоятельная строка) */
+.hero__lead { display: flex; flex-direction: column; align-items: center; gap: var(--space-20); }
+.hero__tools { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-8); max-width: var(--hero-sub-max); }
+.hero__chip { display: inline-block; padding: var(--space-2) var(--space-8) var(--space-4); border-radius: var(--radius-m); background: var(--color-bg-sheet); transition: background-color var(--dur-250) var(--ease-out), color var(--dur-250) var(--ease-out); }
+@media (hover: hover) { .hero__chip:hover { background: var(--color-bg-dark); color: var(--color-fg-on-dark); } }
+.hero__chip:focus-visible { outline: var(--focus-ring) solid var(--color-fg); outline-offset: var(--space-2); }
+/* кнопка отделена от чипов сильнее, чем строки текста друг от друга (правка владельца) */
+.hero__buy { display: flex; flex-direction: column; align-items: center; gap: var(--space-16); margin-top: var(--space-16); }
+/* широкие экраны: больше воздуха от полосы меню до заголовка */
+@media (min-width: 1600px) and (min-height: 861px) { #hero { padding-top: var(--space-200); } }
+/* колесо: карточки по большой дуге, низ каждой карточки – на окружности радиуса --wheel-r, карточки смотрят наружу
+   (декор – absolute и transform, записано в базе); высота карточки --wheel-card-h – поле + слайд 16:10 + подпись */
+.wheel { position: relative; width: 100%; height: var(--wheel-h); margin-top: var(--space-72); overflow: hidden; -webkit-mask-image: linear-gradient(to bottom, black calc(100% - var(--wheel-fade)), transparent); mask-image: linear-gradient(to bottom, black calc(100% - var(--wheel-fade)), transparent); }
+.wheel__hub { position: absolute; left: 50%; top: calc(var(--wheel-r) + var(--wheel-card-h) + var(--space-24)); width: 0; height: 0; }
+.wheel__card { position: absolute; left: calc(var(--wheel-w) / -2); bottom: 0; width: var(--wheel-w); display: flex; flex-direction: column; gap: var(--space-12); padding: var(--space-6) var(--space-6) var(--space-14); border-radius: var(--radius-m); background: var(--color-bg-dark); color: var(--color-fg-on-dark); transform-origin: 50% 100%; transform: rotate(var(--a)) translateY(calc(var(--wheel-r) * -1)); }
+.wheel__media { position: relative; aspect-ratio: 16 / 10; border-radius: var(--radius-s); overflow: hidden; background: var(--color-bg-elevated); container-type: inline-size; }
+.wheel__card > p { padding: 0 var(--space-8); }
+/* низкие окна 1536 × 730 и 1366 × 768: меньше воздуха сверху, H1 зависит от высоты (base.css) – верх колеса в первом экране */
+@media (min-width: 769px) and (max-height: 860px) {
+  #hero { padding-top: var(--space-152); }
+  .hero__text { gap: var(--space-28); }
+}
+@media (max-width: 768px) {
+  .wheel { margin-top: var(--space-56); }
+}
+
+/* 02 tab – одна вкладка: абзац по центру, под ним маленькое промо между словами «Одна» и «вкладка» (как блок-ролик osmo) */
+#tab { position: relative; display: flex; flex-direction: column; align-items: center; gap: var(--space-96); padding: var(--space-232) var(--page-margin) var(--space-240); overflow: hidden; }
+.tab__head { display: flex; flex-direction: column; align-items: center; gap: var(--space-24); }
+.tab__text { max-width: var(--tab-text-max); text-align: center; text-wrap: balance; }
+/* слова – в первой строке сетки, по середине видео; подпись видео – во второй (subgrid) */
+.tab__row { display: grid; grid-template-columns: 1fr auto 1fr; grid-template-rows: auto auto; column-gap: var(--space-40); row-gap: var(--space-12); width: 100%; }
+.tab__word { position: relative; grid-row: 1; align-self: center; color: var(--color-line); white-space: nowrap; }
+.tab__word:first-child { grid-column: 1; justify-self: end; }
+.tab__word:last-child { grid-column: 3; justify-self: start; }
+/* видео – выделенный объект слайда: рамка и четыре маркера, как у фигуры в PowerPoint; нажатие – промо крупно */
+.tab__video { grid-column: 2; grid-row: 1 / span 2; display: grid; grid-template-rows: subgrid; width: var(--tab-video-w); text-align: left; }
+.tab__media { position: relative; border-radius: var(--radius-m); background: var(--color-bg-dark); }
+/* перекрестие линий через центр видео (декор – absolute, обрезается секцией) */
+.tab__media::before, .tab__media::after { content: ""; position: absolute; z-index: -1; background: var(--color-line); }
+.tab__media::before { left: calc(var(--line-run) * -1); right: calc(var(--line-run) * -1); top: 50%; height: 1px; }
+.tab__media::after { left: 50%; top: calc(var(--space-64) * -1); height: var(--line-run-v); width: 1px; }
+.tab__media video { width: 100%; aspect-ratio: 16 / 9; border-radius: var(--radius-m); object-fit: cover; }
+.tab__cap { display: flex; justify-content: space-between; gap: var(--space-16); padding: 0 var(--space-2); }
+.tab__play { display: flex; align-items: center; gap: var(--space-8); }
+.tab__play svg { width: var(--play-w); height: var(--play-h); fill: currentColor; }
+.tab__video:focus-visible { outline: var(--focus-ring) solid var(--color-fg); outline-offset: var(--space-14); border-radius: var(--radius-m); }
+/* промо крупно: обычный dialog, Esc и щелчок по фону закрывают */
+.player { margin: auto; width: min(var(--player-max), 100% - 2 * var(--page-margin)); max-width: none; max-height: none; padding: 0; border: 0; background: none; color: var(--color-fg-on-dark); overflow: visible; }
+.player::backdrop { background: var(--color-ink-90); }
+.player__in { display: flex; flex-direction: column; gap: var(--space-14); }
+.player__x { align-self: flex-end; display: flex; align-items: center; height: var(--ctl-h-s); padding: 0 var(--space-14); border-radius: var(--radius-m); background: var(--color-bg-elevated); color: var(--color-fg); }
+.player__x:focus-visible { outline: var(--focus-ring) solid var(--color-fg-on-dark); outline-offset: var(--space-2); }
+.player video { width: 100%; aspect-ratio: 16 / 9; border-radius: var(--radius-m); background: var(--color-bg-dark); }
+@media (max-width: 768px) {
+  #tab { gap: var(--space-56); padding: var(--space-160) var(--page-margin) var(--space-168); }
+  /* «Как это работает» – одной строкой над превью: слова в первой строке сетки, превью во второй на всю ширину */
+  .tab__row { grid-template-columns: auto auto; grid-template-rows: auto auto; justify-content: center; column-gap: var(--space-12); row-gap: var(--space-24); }
+  .tab__word, .tab__word:first-child, .tab__word:last-child { grid-row: 1; color: var(--color-line); }
+  .tab__word:first-child { grid-column: 1; justify-self: end; }
+  .tab__word:last-child { grid-column: 2; justify-self: start; }
+  .tab__video { grid-column: 1 / -1; grid-row: 2; grid-template-rows: auto auto; row-gap: var(--space-12); justify-self: center; width: min(var(--tab-video-w), 100%); }
+  .tab__text { max-width: var(--tab-text-max-s); }
+}
+
+/* 03 features – вкладка в PowerPoint: нарисованная лента, описание кнопки слева, слайд, меню кнопки справа */
+#features { display: flex; flex-direction: column; gap: var(--space-72); padding: var(--space-160) var(--page-margin) var(--space-140); background: var(--color-bg-dark); color: var(--color-fg-on-dark); }
+.ft__head { display: flex; flex-direction: column; align-items: center; gap: var(--space-28); text-align: center; }
+.ft__head h2 span { display: block; white-space: nowrap; }  /* всегда две строки (правка владельца) */
+.ft__head p { max-width: var(--lead-max); text-wrap: balance; }
+/* окно во всю сетку, высота – по экрану под полосой меню */
+.win { position: relative; display: flex; flex-direction: column; width: 100%; height: var(--win-h); border-radius: var(--radius-m); overflow: hidden; background: var(--color-bg-elevated); color: var(--color-fg); }
+.win__tabs { flex: none; display: flex; gap: var(--rb-tab-gap); padding: 0 var(--rb-tab-pad); overflow: hidden; white-space: nowrap; }
+.win__tabs > * { flex: none; padding: var(--space-12) 0 var(--rb-tab-pb); border-bottom: var(--rb-tab-line) solid transparent; }
+.win__tabs b { font-weight: var(--fw-logo); border-color: var(--color-accent); }
+.rb { flex: none; display: flex; padding: var(--space-6) 0 0; border-top: 1px solid var(--color-line); overflow-x: auto; scrollbar-width: none; }
+.rb::-webkit-scrollbar { display: none; }
+.rb-g { flex: none; display: flex; flex-direction: column; justify-content: space-between; gap: var(--space-2); padding: 0 var(--rb-g-pad); border-right: 1px solid var(--color-line); }
+.rb-g:last-child { border-right: 0; }
+.rb-g__in { display: flex; align-items: flex-start; gap: var(--space-2); }
+.rb-g__n { padding: var(--rb-n-pt) 0 var(--space-6); line-height: var(--lh-ui); text-align: center; white-space: nowrap; }
+.rb-col { display: flex; flex-direction: column; gap: var(--space-2); }
+.rb-row { display: flex; gap: var(--space-2); }
+.rb-b { display: flex; align-items: center; gap: var(--space-4); height: var(--rb-b-h); padding: 0 var(--space-4); border-radius: var(--radius-s); letter-spacing: var(--ls-btn); white-space: nowrap; transition: background-color var(--dur-200) var(--ease-out), box-shadow var(--dur-200) var(--ease-out); }
+.rb-b img { flex: none; width: var(--rb-ico); height: var(--rb-ico); }
+.rb-b.is-l { flex-direction: column; justify-content: flex-start; gap: var(--rb-l-gap); width: min-content; min-width: var(--space-48); height: var(--rb-l-h); padding: var(--space-6) var(--rb-l-px) 0; line-height: var(--lh-ribbon-l); text-align: center; white-space: normal; }
+.rb-b.is-l img { width: var(--space-32); height: var(--space-32); }
+/* стрелка раскрывающегося меню – псевдоэлемент, не отдельный тег */
+.rb-b.dd::after { content: ""; flex: none; border-left: var(--rb-dd-w) solid transparent; border-right: var(--rb-dd-w) solid transparent; border-top: var(--rb-dd-h) solid currentColor; }
+.rb-b.is-l.dd::after { margin-top: calc(var(--space-2) * -1); }
+.rb-in { display: flex; align-items: center; justify-content: flex-end; min-width: var(--rb-in-w); height: var(--rb-in-h); padding: 0 var(--rb-in-px); border: 1px solid var(--color-ink-28); border-radius: var(--radius-xs); font-variant-numeric: tabular-nums; }
+.rb-b.is-on { background: var(--color-line); }
+@media (hover: hover) { .rb-b:hover { background: var(--color-line); } }
+.rb-b.is-tip { box-shadow: inset 0 0 0 var(--sel-stroke) var(--color-accent); }
+.rb-b:focus-visible { outline: var(--focus-ring) solid var(--color-fg); outline-offset: 1px; }
+/* узкое окно, как autoScale у Office: столбики маленьких кнопок по очереди (data-fit) теряют подписи; имя – в aria-label и в панели */
+.rb-col.is-ico .rb-b > span:not(.rb-in) { display: none; }
+.ws { flex: 1; min-height: 0; display: flex; background: var(--color-line); }
+/* рабочая область – контейнер по обеим сторонам: слайд 16:10 вписывается и по ширине, и по высоте */
+.ws__stage { flex: 1; min-width: 0; display: flex; align-items: center; justify-content: center; padding: var(--space-24); container-type: size; }
+.slide { position: relative; width: min(100cqw, 100cqh * 1.6); aspect-ratio: 16 / 10; border-radius: var(--radius-s); overflow: hidden; background: var(--color-bg-elevated); container-type: inline-size; }
+/* кнопок, клавиш и курсора на самом слайде нет – слайд меняется, когда нажата кнопка на ленте (решение владельца) */
+#stageSlide .sc > .row, #stageSlide .sc > .sc-ui, #stageSlide .cur { display: none; }
+/* слева – описание кнопки, как панель задач PowerPoint; внизу – какая фишка на слайде и сколько ей осталось */
+.pane { flex: none; display: flex; flex-direction: column; justify-content: space-between; gap: var(--space-24); width: var(--pane-w); padding: var(--space-20) var(--space-20) var(--pane-pb); border-right: 1px solid var(--color-line); background: var(--color-bg-elevated); }
+.pane__tip { display: flex; flex-direction: column; gap: var(--space-10); }
+.pane__name { display: flex; align-items: center; gap: var(--space-8); }
+.pane__name img { flex: none; width: var(--space-20); height: var(--space-20); }
+.pane__text { text-wrap: pretty; }
+.pane__foot { display: flex; flex-direction: column; gap: var(--space-10); font-weight: var(--fw-regular); }
+.pane__foot b { font-weight: var(--fw-logo); }
+.prog { height: var(--prog-h); overflow: hidden; background: var(--color-ink-15); }
+.prog i { display: block; height: 100%; background: var(--color-fg); transform: scaleX(0); transform-origin: 0 50%; }
+html:not(.has-motion) .prog { visibility: hidden; }
+/* справа – меню кнопки (стили, «Изменение»): панель сцены переезжает сюда со слайда */
+.fm { flex: none; width: var(--pane-w); padding: var(--space-16); }
+.fm:empty { visibility: hidden; }
+.fm .p-pan { display: flex; flex-direction: column; gap: var(--space-4); padding: var(--space-12); border-radius: var(--radius-m); background: var(--color-bg-dark); color: var(--color-fg-on-dark); font-weight: var(--fw-display); }
+.fm .p-pan .sc-s { padding: var(--space-8) var(--space-8) var(--space-2); font-weight: var(--fw-logo); }
+.fm .p-it { display: flex; align-items: center; gap: var(--space-8); height: var(--fm-it-h); padding: 0 var(--space-8); border-radius: var(--radius-s); }
+.fm .p-it > span:last-child { margin-left: auto; }
+.fm .p-it > span:only-of-type { margin-left: 0; }
+.fm .p-it.is-sel { background: var(--color-paper-16); }
+.fm .sw { flex: none; width: var(--space-14); height: var(--space-14); border-radius: var(--radius-s); box-shadow: inset 0 0 0 1px var(--color-paper-50); }
+.fm .p-hex { display: grid; }
+.fm .p-hex > * { grid-area: 1 / 1; justify-self: end; }
+.fm .p-btn { display: flex; align-items: center; justify-content: center; height: var(--ctl-h-s); margin-top: var(--space-8); border-radius: var(--radius-s); background: var(--color-accent); color: var(--color-fg-on-accent); font-weight: var(--fw-btn); }
+/* курсор тура: ездит по ленте и жмёт главные кнопки (декор – absolute) */
+.rb-cur { position: absolute; left: 0; top: 0; z-index: 2; width: var(--rb-cur-w); margin: var(--rb-cur-dy) 0 0 var(--rb-cur-dx); opacity: 0; pointer-events: none; }
+.rb-cur path { fill: var(--color-fg); stroke: var(--color-bg-elevated); stroke-width: 1.6; stroke-linejoin: round; }
+@media (max-width: 768px) {
+  #features { gap: var(--space-40); padding: var(--space-96) var(--page-margin); }
+  .ft__head { gap: var(--space-18); }
+  .win { height: auto; }
+  .ws { flex-direction: column; }
+  .ws__stage { padding: var(--space-12); container-type: normal; }
+  .slide { width: 100%; }
+  .pane { width: auto; min-height: var(--pane-min-h); padding: var(--space-16); border-right: 0; order: 3; }
+  .fm { width: auto; order: 2; padding: 0 var(--space-12) var(--space-12); }
+  .fm:empty { display: none; }
+}
+@media (max-width: 500px) {
+  .rb-b { height: var(--space-32); }  /* кнопки ленты под палец */
+}
+
+/* 04 keys – главные фишки крупно: «Изменение» и дальше по списку владельца; текст 4 колонки, слайд 7, стороны чередуются */
+/* рамка выделения и точка подписи на слайдах фишек – как в мини-сценах (компонент .sc), но слайды фишек больше */
+.chg__slide .sel { border: .3cqw solid var(--color-accent); }
+.chg__slide .sel i { position: absolute; width: 1.6cqw; height: 1.6cqw; border: .3cqw solid var(--color-accent); background: var(--color-paper); }
+.chg__slide .sel i:nth-child(1) { left: -.95cqw; top: -.95cqw; }
+.chg__slide .sel i:nth-child(2) { right: -.95cqw; top: -.95cqw; }
+.chg__slide .sel i:nth-child(3) { left: -.95cqw; bottom: -.95cqw; }
+.chg__slide .sel i:nth-child(4) { right: -.95cqw; bottom: -.95cqw; }
+.chg__slide .pin { display: flex; align-items: center; justify-content: center; width: 0; height: 0; }
+/* иллюстрации рисуются как в концепте: обычный интервал строк, а слайд «Переносы» показывает переносы самого текста,
+   поэтому базовое text-wrap: pretty здесь не работает */
+.chg__fig { line-height: normal; }
+.chg__slide .ky-p { text-wrap: wrap; }
+/* «Изменение»: текст и переключатель слева, слайд с графиком справа */
+.chg { display: grid; grid-template-columns: repeat(12, 1fr); column-gap: var(--gutter); row-gap: var(--space-32); align-items: center; margin-top: var(--space-64); }
+.chg__text { grid-column: 1 / span 4; display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-24); }
+.chg__text p { text-wrap: pretty; }
+.seg { display: flex; gap: var(--space-4); padding: var(--space-4); border-radius: var(--radius-m); box-shadow: inset 0 0 0 1px var(--color-paper-30); }
+.seg button { height: var(--space-40); padding: 0 var(--space-14); border-radius: var(--radius-s); transition: background-color var(--dur-250) var(--ease-out), color var(--dur-250) var(--ease-out); }
+.seg button[aria-checked="true"] { background: var(--color-paper); color: var(--color-ink); }
+.seg button:focus-visible { outline: var(--space-2) solid var(--color-paper); outline-offset: 1px; }
+.chg__fig { grid-column: 6 / span 7; }
+/* слайд 16:10, координаты – % слайда, размеры – cqw; столбцы, скобка и плашка – декор: absolute */
+.chg__slide { position: relative; aspect-ratio: 16 / 10; border-radius: var(--radius-m); overflow: hidden; background: var(--color-paper); color: var(--color-ink); container-type: inline-size; }
+.chg__slide > * { position: absolute; line-height: 1.2; }
+.chg__t { left: 6%; top: 7%; font-weight: 560; letter-spacing: var(--ls-title-m); }
+.chg__bar { bottom: 16%; width: 10%; border-radius: .8cqw .8cqw 0 0; background: var(--color-ink); transform-origin: 50% 100%; }
+.chg__bar.or { background: var(--color-accent); }
+.chg__v, .chg__y { width: 10%; text-align: center; }
+.chg__v { font-weight: 600; }
+.chg__l { border: 0 dashed var(--color-accent); }
+.chg__l.v { border-left-width: .3cqw; transform-origin: 50% 100%; }
+.chg__l.h { border-top-width: .3cqw; transform-origin: 0 50%; }
+.chg__l.e { transform-origin: 50% 0; }
+.chg__arr { width: 0; height: 0; margin-left: -1cqw; border-left: 1cqw solid transparent; border-right: 1cqw solid transparent; border-top: 1.4cqw solid var(--color-accent); transform-origin: 50% 0; }
+.chg__pin { display: flex; align-items: center; justify-content: center; width: 0; height: 0; }
+.chg__lab { flex: none; display: grid; padding: .5cqw 1.4cqw .7cqw; border-radius: .8cqw; background: var(--color-accent); color: var(--color-fg-on-accent); line-height: 1.1; font-weight: 700; white-space: nowrap; }
+.chg__lab > span { grid-area: 1 / 1; justify-self: center; display: flex; gap: 1.6cqw; }
+#keys { display: flex; flex-direction: column; gap: var(--stack-gap); padding: 0 var(--page-margin) var(--space-160); background: var(--color-ink); color: var(--color-paper); }
+/* каждая фишка – своя тёмная карточка: приподнятая поверхность с обводкой (тёмное на тёмном – только так, грабли) */
+#keys .chg { margin-top: 0; padding: var(--stack-pad); border-radius: var(--radius-m); background: var(--color-ink); box-shadow: inset 0 0 0 1px var(--color-paper-16); }
+/* стек (приём stack, единственная пин-секция страницы): карточки прилипают под полосой меню, следующая целиком закрывает
+   предыдущую. Высота карточки – экран под полосой, слайд вписан в неё; затемнение накрытой – ::after (декор, absolute).
+   Только с движением и на окнах шире 768 и выше 640 – иначе обычный поток */
+@media (min-width: 769px) and (min-height: 640px) {
+  .has-motion #keys .chg { position: sticky; top: var(--stack-top); min-height: calc(100svh - var(--stack-top) - var(--space-16)); align-content: center; transform-origin: 50% 0; }
+  .has-motion #keys .chg::after { content: ""; position: absolute; inset: 0; border-radius: inherit; background: var(--color-ink); opacity: var(--cover, 0); pointer-events: none; }
+  .has-motion #keys .chg__fig { width: 100%; max-width: var(--stack-fig-max); }
+  .has-motion #keys .chg--flip .chg__fig { justify-self: end; }
+}
+.chg--flip .chg__text { grid-column: 9 / span 4; grid-row: 1; }
+.chg--flip .chg__fig { grid-column: 1 / span 7; grid-row: 1; }
+.chg__text h3 { text-wrap: balance; }
+.seg button[aria-pressed="true"] { background: var(--color-paper); color: var(--color-ink); }
+/* элементы слайдов: всё внутри – декор (absolute), размеры в cqw – слайд одинаков на 1440 и 390, текст не мельче 11 px */
+.k-t { line-height: 1.05; font-weight: 600; letter-spacing: var(--ls-title-l); }
+.k-pl { display: flex; flex-direction: column; justify-content: flex-end; gap: .4cqw; padding: 1.8cqw; border-radius: 1cqw; background: var(--color-ink); color: var(--color-paper); overflow: hidden; }
+.k-pl b { line-height: 1; font-weight: 600; letter-spacing: var(--ls-title-l); white-space: nowrap; }
+.k-pl span { }
+.k-pl.is-or { background: var(--color-accent); color: var(--color-fg-on-accent); }
+.kg-col { top: 0; height: 100%; background: var(--color-accent-12); transform-origin: 50% 0; }
+.k-row { display: flex; align-items: center; gap: 1cqw; }
+.k-key { display: grid; place-items: center; min-width: 5.4cqw; height: 5.4cqw; padding: 0 1.2cqw; border-radius: .8cqw; box-shadow: inset 0 0 0 .25cqw var(--color-ink); font-weight: 600; transition: background-color var(--dur-250) var(--ease-out), color var(--dur-250) var(--ease-out); }
+.k-key.on { background: var(--color-ink); color: var(--color-paper); }
+.k-ln { background: var(--color-accent); }
+.ku-vh .k-lab { transform: rotate(-90deg); }  /* подпись высоты вдоль линии, как в Figma, – не наезжает на плашку и край слайда */
+.k-ln.h { height: .3cqw; transform-origin: 0 50%; }
+.k-ln.v { width: .3cqw; transform-origin: 50% 0; }
+.k-lab { flex: none; padding: .3cqw 1cqw .5cqw; border-radius: .6cqw; background: var(--color-accent); color: var(--color-fg-on-accent); font-weight: 650; white-space: nowrap; }
+.k-ui, .k-btn { display: flex; align-items: center; gap: 1cqw; height: 5.4cqw; padding: 0 1.4cqw; border-radius: 1cqw; background: var(--color-ink); color: var(--color-paper); font-weight: 560; white-space: nowrap; transition: background-color var(--dur-250) var(--ease-out), color var(--dur-250) var(--ease-out); }
+.k-ui { padding-right: .8cqw; }
+.k-btn.on { background: var(--color-accent); color: var(--color-fg-on-accent); }
+.k-f { display: flex; align-items: center; justify-content: flex-end; min-width: 7cqw; height: 3.8cqw; padding: 0 1cqw; border-radius: .5cqw; background: var(--color-paper-14); }
+.k-g { opacity: .65; }
+.km-b { display: flex; flex-direction: column; gap: .6cqw; padding: 1cqw 1.4cqw; transition: box-shadow var(--dur-300) var(--ease-out); }
+.km-b.is-t { box-shadow: 0 0 0 .25cqw var(--color-accent); }
+.km-b span { }
+.kr-svg { left: 0; top: 0; width: 100%; height: 100%; }
+.kr-svg path { fill: var(--color-ink); }
+.kr-svg .kr-a { fill: var(--color-accent); }
+.ks-row { display: flex; gap: 1.6cqw; }
+.ks-row .k-pl { flex: 1; }
+.k-pan { display: flex; flex-direction: column; gap: 1cqw; padding: 1.6cqw; border-radius: 1cqw; background: var(--color-line); }
+.k-tabs { display: flex; gap: .4cqw; padding: .4cqw; border-radius: .7cqw; box-shadow: inset 0 0 0 .2cqw var(--color-ink-25); }
+.k-tabs span { flex: 1; padding: .6cqw 0; border-radius: .4cqw; text-align: center; font-weight: 560; transition: background-color var(--dur-250) var(--ease-out), color var(--dur-250) var(--ease-out); }
+.k-tabs .on { background: var(--color-ink); color: var(--color-paper); }
+.k-lists { display: grid; }
+.k-list { grid-area: 1 / 1; display: flex; flex-direction: column; gap: .6cqw; }
+.k-cap { opacity: .65; padding: .4cqw 0; }
+.k-it { display: flex; align-items: center; gap: 1cqw; padding: .7cqw 1cqw; border-radius: .5cqw; font-weight: 520; transition: background-color var(--dur-250) var(--ease-out), color var(--dur-250) var(--ease-out); }
+.k-it > :last-child { margin-left: auto; }
+.k-it.on { background: var(--color-ink); color: var(--color-paper); }
+.k-sw { flex: none; width: 2.4cqw; height: 2.4cqw; border-radius: .4cqw; box-shadow: inset 0 0 0 .15cqw var(--color-ink-25); }
+.k-up { align-self: flex-start; margin-top: .4cqw; padding: .8cqw 1.4cqw; border-radius: .5cqw; background: var(--color-ink); color: var(--color-paper); font-weight: 560; }
+.chg__fig.has-side { display: grid; grid-template-columns: 1fr var(--side-w); gap: var(--space-16); align-items: start; }
+.k-side .k-pan { gap: var(--space-8); padding: var(--fs-ill-text-min); border-radius: var(--radius-m); background: var(--color-paper); color: var(--color-ink); }
+.k-side .k-tabs { gap: var(--space-2); padding: var(--space-2); border-radius: var(--radius-m); box-shadow: inset 0 0 0 1px var(--color-ink-25); }
+.k-side .k-tabs span { padding: var(--space-6) 0; border-radius: var(--radius-s); }
+.k-side .k-list { gap: var(--space-2); }
+.k-side .k-cap { padding: var(--space-6) var(--space-8) var(--space-2); opacity: 1; color: var(--color-fg-muted); }
+.k-side .k-it { gap: var(--space-8); padding: var(--space-8); border-radius: var(--radius-s); }
+.k-side .k-sw { width: var(--space-14); height: var(--space-14); border-radius: var(--radius-s); box-shadow: inset 0 0 0 1px var(--color-ink-25); }
+.k-side .k-up { margin-top: var(--space-6); padding: var(--space-10) var(--fs-ill-text-min); border-radius: var(--radius-s); }
+.ky-box { padding: 1cqw 1.4cqw; }
+.ky-p { line-height: 1.4; hyphens: manual; }
+.ky-p .w.is-hang { box-shadow: inset 0 -.35cqw 0 var(--color-accent); }
+@media (max-width: 768px) {
+}
+@media (max-width: 768px) {
+  /* overflow-x: clip – панель «Стили» въезжает справа на 24 px (intro) и без поля карточки давала скролл вбок */
+  #keys { gap: var(--space-72); padding: 0 var(--page-margin) var(--space-96); overflow-x: clip; }
+  /* на телефоне стека нет – карточка без поля и рамки, слайду вся ширина колонки (320 на 360) */
+  #keys .chg { padding: 0; box-shadow: none; }
+  .chg--flip .chg__text, .chg--flip .chg__fig { grid-column: 1; grid-row: auto; }
+  .chg__fig.has-side { grid-template-columns: 1fr; }
+}
+
+/* 05 charts – 20 диаграмм из фигур по галереям ленты (идёт сразу за тёмными фишками) */
+#charts { display: flex; flex-direction: column; gap: var(--space-56); padding: 0 var(--page-margin) var(--space-160); background: var(--color-ink); color: var(--color-paper); }
+.ch__head { display: grid; grid-template-columns: repeat(12, 1fr); column-gap: var(--gutter); row-gap: var(--space-24); align-items: end; }
+.ch__head .tag { grid-column: 1 / -1; }
+.ch__head h2 { grid-column: 1 / span 8; }
+.ch__head h2 span { display: block; }
+.ch__head p { grid-column: 9 / span 4; text-wrap: pretty; }
+/* галереи ленты – фильтр: подсвечивает свои плитки (на телефоне ещё и прокручивает к ним) */
+.ch__gal { display: flex; flex-direction: column; gap: var(--space-32); }
+.ch__fam { display: flex; flex-wrap: wrap; gap: var(--space-8); }
+.ch__chip { display: flex; align-items: center; gap: var(--space-8); height: var(--space-40); padding: 0 var(--space-14); border-radius: var(--radius-m); box-shadow: inset 0 0 0 1px var(--color-paper-30); transition: background-color var(--dur-250) var(--ease-out), color var(--dur-250) var(--ease-out), box-shadow var(--dur-250) var(--ease-out); }
+@media (hover: hover) { .ch__chip:hover { box-shadow: inset 0 0 0 1px var(--color-paper); } }
+.ch__chip[aria-pressed="true"] { background: var(--color-paper); color: var(--color-ink); box-shadow: none; }
+.ch__chip:focus-visible { outline: var(--space-2) solid var(--color-paper); outline-offset: var(--space-2); }
+.ch__grid { display: grid; grid-template-columns: repeat(6, 1fr); grid-auto-flow: dense; gap: var(--gutter); }
+/* размер плитки – по форме самой диаграммы (итерация 6): круглые и богатые – крупно 2 × 2 (Радиальная, Спираль; вьюбокс
+   обрезан до квадрата), протяжённые во времени и потоке – вширь 2 × 1 (Буллет, Гант, Поток, Санкей; рисуются заново
+   во вьюбоксе 336 × 100, без растяжения), остальные – 1 × 1. 8 + 8 + 14 = 30 клеток = 6 × 5, без дыр. Места на 6 колонках –
+   в --ga у каждой плитки, чтобы крупные стояли по диагонали (слева вверху и справа внизу). */
+.tile--L { grid-column: span 2; grid-row: span 2; }
+.tile--W { grid-column: span 2; }
+.ch__grid .tile--L svg, .ch__grid .tile--W svg { flex: 1; min-height: 0; aspect-ratio: auto; }
+.ch__grid .tile--L p b { }
+@media (min-width: 1101px) { .ch__grid > .tile { grid-area: var(--ga); } }
+/* 769–1100: 4 колонки, крупные становятся обычными: 8 + 16 = 24 = 4 × 6, порядок держит dense */
+@media (max-width: 1100px) and (min-width: 769px) {
+  .ch__grid { grid-template-columns: repeat(4, 1fr); }
+  .tile--L { grid-column: span 1; grid-row: span 1; }
+  .ch__grid .tile--L svg { flex: none; aspect-ratio: 16 / 10; }
+  .ch__grid .tile--L p b { }
+}
+.tile { display: flex; flex-direction: column; gap: var(--fs-ill-text-min); padding: var(--fs-ill-text-min) var(--fs-ill-text-min) var(--space-16); border-radius: var(--radius-m); background: var(--color-paper); color: var(--color-ink); transition: opacity var(--dur-350) var(--ease-out); }
+.tile.is-dim { opacity: .2; }
+.tile svg { display: block; width: 100%; aspect-ratio: 16 / 10; overflow: visible; }
+/* итерация 6: рисунок занимает всё место плитки, подпись прижата к низу – в ряду с крупными плитками нет пустоты снизу */
+.ch__grid .tile svg { flex: 1; min-height: var(--tile-svg-min); aspect-ratio: auto; }
+.tile p { display: flex; flex-direction: column; gap: var(--space-4); margin-top: auto; padding: 0 var(--space-4); }
+/* описание тише названия: чернила 60 % – 4,6 : 1 на бумаге */
+.tile p span { color: var(--color-fg-muted); }
+@media (max-width: 768px) {
+  #charts { gap: var(--space-40); padding: 0 var(--page-margin) var(--space-96); }
+  .ch__head { grid-template-columns: 1fr; }
+  .ch__head h2, .ch__head p, .ch__head .tag { grid-column: 1; }
+  .ch__gal { gap: var(--space-20); }
+  /* 20 плиток в ряд, листаются пальцем */
+  .ch__grid { display: flex; gap: var(--fs-ill-text-min); overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
+  .ch__grid::-webkit-scrollbar { display: none; }
+  /* в ленте ширина тоже по форме: протяжённые шире, рисунок у всех одной высоты */
+  .tile { flex: none; width: min(var(--tile-w), 72%); scroll-snap-align: start; }
+  .tile--W { width: min(var(--tile-w-wide), 88%); }
+  .ch__grid .tile svg { flex: none; height: var(--tile-svg-h); aspect-ratio: auto; }
+  .ch__grid .tile--L p b { }
+  .chg { grid-template-columns: 1fr; margin-top: var(--space-24); }
+  .chg__text, .chg__fig { grid-column: 1; }
+  .seg { align-self: stretch; }
+  .seg button { flex: 1; padding: 0 var(--space-8); }
+}
+@media (max-width: 500px) {
+  /* переключатель из четырёх кнопок («Растянуть … Справа») влезает в 320 px */
+  .seg { gap: var(--space-2); }
+  .seg button { min-width: 0; padding: 0 var(--space-4); }
+  /* на телефоне слайд выше, подписи не мельче 11 px */
+  #chgSlide { aspect-ratio: 4 / 3; }  /* слайды фишек (keys) остаются 16:10 – их координаты в % */
+  .chg__slide > * { }
+  .chg__t { }
+}
+@media (max-width: 400px) {
+  .seg button { }  /* «Растянуть» на 360 не влезает в четверть переключателя 16-м кеглем */
+}
+/* у растущих частей диаграмм своя точка роста (svg: transform-box) */
+[data-g] { transform-box: fill-box; }
+[data-g="y"] { transform-origin: 50% 100%; }
+[data-g="x"] { transform-origin: 0 50%; }
+[data-g="s"] { transform-origin: 50% 50%; }
+
+/* 06 safe – снятие возражений: заказчику SlideStitch не нужен; светлая тихая секция после тёмных фишек и диаграмм */
+#safe { display: grid; grid-template-columns: repeat(var(--columns), 1fr); column-gap: var(--gutter); row-gap: var(--space-48); padding: var(--space-160) var(--page-margin); }
+.sf__head { grid-column: 1 / span 5; display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-32); }
+.sf__head h2 { text-wrap: balance; }
+.sf__head p { max-width: var(--safe-lead-max); text-wrap: pretty; }
+.sf__req { padding-top: var(--space-24); border-top: 1px solid var(--color-line); }  /* требования – текстом, без плашек */
+.sf__list { grid-column: 7 / span 6; display: flex; flex-direction: column; }
+.sf__it { display: flex; flex-direction: column; gap: var(--space-12); padding: var(--space-28) 0 var(--space-32); border-top: 1px solid var(--color-line); }
+.sf__it:first-child { border-top: 0; padding-top: 0; }
+.sf__it p { max-width: var(--safe-item-max); text-wrap: pretty; }
+@media (max-width: 768px) {
+  #safe { grid-template-columns: 1fr; padding: var(--space-96) var(--page-margin); }
+  .sf__head, .sf__list { grid-column: 1; }
+}
+
+/* 07 author – кто сделал: всё по центру, как карточка-визитка – тег, квадратное фото в рамке выделения с ручкой поворота,
+   подпись-приветствие, заголовок, два абзаца одним кеглем, клиенты строкой (правка владельца 2026-12-10) */
+#author { display: flex; flex-direction: column; align-items: center; gap: var(--space-40); padding: var(--space-160) var(--page-margin); text-align: center; }
+.au__photo { display: flex; flex-direction: column; align-items: center; gap: var(--space-24); padding-top: var(--space-32); }
+.au__media { position: relative; display: block; width: var(--au-photo-w); }
+.au__media img { width: 100%; aspect-ratio: 1; object-fit: cover; object-position: var(--au-photo-pos); border-radius: var(--radius-m); }
+.au__title { max-width: var(--tab-text-max); }
+.au__text { display: flex; flex-direction: column; gap: var(--space-20); max-width: var(--au-text-max); }
+.au__work { width: 100%; display: flex; flex-direction: column; align-items: center; gap: var(--space-16); padding-top: var(--space-32); border-top: 1px solid var(--color-line); max-width: var(--au-text-max); }
+.au__clients { display: flex; flex-wrap: wrap; justify-content: center; column-gap: var(--space-32); row-gap: var(--space-8); }
+@media (max-width: 768px) {
+  #author { gap: var(--space-32); padding: var(--space-96) var(--page-margin); }
+  .au__media { width: var(--au-photo-w-s); }
+  .au__clients { column-gap: var(--space-20); }
+}
+
+/* 08 reviews – отзывы тестировщиков: 2 × 2 карточки на поверхности «линия»; пока отзывов нет – честные места под них */
+#reviews { display: flex; flex-direction: column; gap: var(--space-56); padding: var(--space-160) var(--page-margin); }
+.rv__head { display: flex; flex-direction: column; gap: var(--space-24); }
+.rv__list { display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--gutter); }
+.rv__card { display: flex; flex-direction: column; justify-content: space-between; gap: var(--space-32); min-height: var(--review-min-h); padding: var(--space-32); border-radius: var(--radius-m); background: var(--color-bg-page); }
+.rv__who { display: flex; align-items: center; gap: var(--space-16); }
+/* иконка человека в квадрате – место под фото тестировщика */
+.rv__ava { flex: none; display: grid; place-items: center; width: var(--space-56); height: var(--space-56); border-radius: var(--radius-m); background: var(--color-bg-sheet); }
+.rv__ava svg { width: var(--space-32); height: var(--space-32); fill: var(--color-fg-muted); }
+.rv__name { display: flex; flex-direction: column; gap: var(--space-4); }
+@media (max-width: 768px) {
+  #reviews { gap: var(--space-40); padding: var(--space-96) var(--page-margin); }
+  .rv__list { grid-template-columns: 1fr; }
+  .rv__card { min-height: 0; padding: var(--space-24); }
+}
+
+/* 09 buy – покупка, как блок тарифа osmo: заголовок и переключатель Windows / Mac по центру, под ними карточка –
+   слева цена и кнопка, справа плашка «что входит»; у Mac – «в разработке» и ссылка на канал */
+#buy { display: flex; flex-direction: column; align-items: center; gap: var(--space-48); padding: var(--space-160) var(--page-margin); }
+.by__head { display: flex; flex-direction: column; align-items: center; gap: var(--space-32); text-align: center; }
+.seg button[aria-selected="true"] { background: var(--color-bg-elevated); color: var(--color-fg); }
+/* обе панели лежат в одной ячейке: карточка держит высоту большей, страница не прыгает при переключении */
+.by__card { display: grid; width: 100%; padding: var(--space-48); border-radius: var(--radius-m); box-shadow: inset 0 0 0 1px var(--color-paper-30); }
+.by__panel { grid-area: 1 / 1; display: grid; grid-template-columns: repeat(var(--columns), 1fr); column-gap: var(--gutter); row-gap: var(--space-32); align-items: start; }
+.by__panel:not(.is-on) { visibility: hidden; }
+.by__price { grid-column: 1 / span 6; display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-16); }
+.by__price .btn { margin-top: var(--space-16); }
+.by__price p { max-width: var(--safe-lead-max); }
+.by__soon { color: var(--color-accent); }
+.by__note { color: var(--color-fg-muted-on-dark); }
+/* ссылка на ответ «Как установить» в faq (открывает его) – подчёркнута, hover `underline` наоборот: линия гаснет */
+.by__how { text-decoration: underline; text-underline-offset: var(--space-4); transition: text-decoration-color var(--dur-250) var(--ease-out); border-radius: var(--radius-s); }
+@media (hover: hover) { .by__how:hover { text-decoration-color: var(--color-paper-0); } }
+.by__how:focus-visible { outline: var(--focus-ring) solid currentColor; outline-offset: var(--space-4); }
+.by__plate { grid-column: 9 / span 4; display: flex; flex-direction: column; padding: var(--space-32); border-radius: var(--radius-m); background: var(--color-bg-elevated); color: var(--color-fg); }
+.by__plate li { padding: var(--space-16) 0; border-top: 1px solid var(--color-line); }
+.by__plate li:first-child { border-top: 0; padding-top: 0; }
+.by__plate li:last-child { padding-bottom: 0; }
+/* Mac «в работе» (приём wip, docs/motion.md): слайд-заготовка 16:10 – слева фигура на месте, справа пунктирное место
+   под вторую; курсор ставит её, замер показывает зазор 8 мм, внизу стежок дошит не до конца. Разметка = кадр без движения.
+   Всё внутри – декор: absolute, координаты в % слайда, размеры в cqw */
+.by__ill { grid-column: 8 / span 5; align-self: center; width: 100%; max-width: var(--by-ill-max); justify-self: end; }
+.wip { position: relative; aspect-ratio: 16 / 10; border-radius: var(--radius-m); overflow: hidden; background: var(--color-bg-elevated); color: var(--color-fg); container-type: inline-size; }
+.wip > * { position: absolute; }
+.wip__t { left: 8%; top: 11%; width: 46%; height: 7%; border-radius: .8cqw; background: var(--color-ink); }
+.wip__l { left: 8%; top: 23%; width: 38%; height: 2.6%; border-radius: .6cqw; background: var(--color-line); }
+.wip__l--2 { top: 28.5%; width: 28%; }
+.wip__a, .wip__b { top: 40%; height: 38%; border-radius: .8cqw; }
+.wip__a { left: 8%; width: 44%; background: var(--color-ink); }
+.wip__slot { left: 58%; top: 40%; width: 34%; height: 38%; border: .3cqw dashed var(--color-ink-25); border-radius: .8cqw; }
+.wip__b { left: 58%; width: 34%; background: var(--color-ink); }
+.wip__b .sel { position: absolute; inset: 0; border: .3cqw solid var(--color-accent); }
+.wip__b .sel i { position: absolute; width: 1.6cqw; height: 1.6cqw; border: .3cqw solid var(--color-accent); background: var(--color-paper); }
+.wip__b .sel i:nth-child(1) { left: -.95cqw; top: -.95cqw; }
+.wip__b .sel i:nth-child(2) { right: -.95cqw; top: -.95cqw; }
+.wip__b .sel i:nth-child(3) { left: -.95cqw; bottom: -.95cqw; }
+.wip__b .sel i:nth-child(4) { right: -.95cqw; bottom: -.95cqw; }
+.wip__m { left: 52%; top: 59%; width: 6%; height: .35cqw; background: var(--color-accent); transform-origin: 0 50%; }
+.wip__lab { left: 55%; top: 50%; translate: -50% 0; padding: .35cqw 1cqw; border-radius: .6cqw; background: var(--color-accent); color: var(--color-fg-on-accent); font-weight: var(--fw-btn); white-space: nowrap; }
+.wip__seam { left: 8%; top: 88%; width: 60%; border-top: .5cqw dashed var(--color-accent); }
+.wip__cur { left: 68%; top: 86%; width: 4.6cqw; margin: -.6cqw 0 0 -1cqw; }
+.wip__cur path { fill: var(--color-ink); stroke: var(--color-paper); stroke-width: 1.6; stroke-linejoin: round; }
+@media (max-width: 768px) {
+  #buy { padding: var(--space-96) var(--page-margin); }
+  .by__card { padding: var(--space-24); }
+  .by__panel { grid-template-columns: 1fr; }
+  .by__price, .by__plate, .by__ill { grid-column: 1; }
+  .by__plate { padding: var(--space-24); }
+}
+
+/* 10 faq – вопросы и ответы: бумага после тёмной покупки; слева тег и заголовок, справа список (7 колонок).
+   Аккордеон – details/summary, раскрытие по высоте (приём accordion, docs/motion.md) */
+#faq { display: grid; grid-template-columns: repeat(var(--columns), 1fr); column-gap: var(--gutter); row-gap: var(--space-40); padding: var(--space-160) var(--page-margin); }
+.fq__head { grid-column: 1 / span 4; display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-24); }
+.fq__list { grid-column: 6 / span 7; display: flex; flex-direction: column; border-bottom: 1px solid var(--color-line); }
+.fq__it { border-top: 1px solid var(--color-line); }
+.fq__it summary { display: flex; justify-content: space-between; align-items: center; gap: var(--space-24); padding: var(--space-24) 0; cursor: pointer; list-style: none; }
+.fq__it summary::-webkit-details-marker { display: none; }
+.fq__it summary:focus-visible { outline: var(--focus-ring) solid var(--color-fg); outline-offset: var(--space-4); border-radius: var(--radius-s); }
+.fq__ico { flex: none; width: var(--fq-ico); height: var(--fq-ico); stroke: currentColor; stroke-width: var(--fq-ico-line); fill: none; transition: transform var(--dur-400) var(--ease-out); }
+.fq__it[open] .fq__ico { transform: rotate(45deg); }
+.fq__a { max-width: var(--safe-item-max); padding-bottom: var(--space-28); }
+/* ответа владельца ещё нет – честная пометка тише основного текста */
+.fq__a a { text-decoration: underline; text-underline-offset: var(--space-4); }
+.fq__a a:focus-visible { outline: var(--focus-ring) solid var(--color-fg); outline-offset: var(--space-2); border-radius: var(--radius-s); }
+@media (prefers-reduced-motion: no-preference) {
+  #faq { interpolate-size: allow-keywords; }
+  .fq__it::details-content { block-size: 0; overflow: clip; transition: block-size var(--dur-400) var(--ease-out), content-visibility var(--dur-400) allow-discrete; }
+  .fq__it[open]::details-content { block-size: auto; }
+}
+@media (max-width: 768px) {
+  #faq { grid-template-columns: 1fr; padding: var(--space-96) var(--page-margin); }
+  .fq__head, .fq__list { grid-column: 1; }
+  .fq__it summary { padding: var(--space-20) 0; }
+}
+
+/* 11 footer – подвал, как у osmo: тёмная карточка на бумаге с полями страницы; сверху фраза и кнопка слева, разделы
+   меню и связь справа; ниже под линией реквизиты, документы, лицензии словарей, год; внизу «SlideStitch» на всю ширину
+   серым (SVG-знак, растянут textLength) */
+#footer { padding: 0 var(--page-margin) var(--page-margin); }
+.fo__card { display: flex; flex-direction: column; gap: var(--space-72); padding: var(--space-64) var(--space-48) var(--space-40); border-radius: var(--radius-m); background: var(--color-bg-dark); color: var(--color-fg-on-dark); overflow: hidden; }
+.fo__top { display: grid; grid-template-columns: repeat(var(--columns), 1fr); column-gap: var(--gutter); row-gap: var(--space-48); }
+.fo__brand { grid-column: 1 / span 5; display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-32); }
+.fo__brand .title-l { text-wrap: balance; }
+.fo__nav { grid-column: 7 / span 6; display: grid; grid-template-columns: repeat(3, 1fr); column-gap: var(--gutter); }
+.fo__col { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-12); }
+.fo__col p, .fo__legal { color: var(--color-fg-muted-on-dark); }
+.fo__col p { padding-bottom: var(--space-4); }
+/* hover `underline`: подчёркивание проявляется под ссылкой */
+.fo__col a, .fo__docs a { border-radius: var(--radius-s); text-decoration: underline; text-decoration-color: var(--color-paper-0); text-underline-offset: var(--space-4); transition: text-decoration-color var(--dur-250) var(--ease-out); }
+@media (hover: hover) { .fo__col a:hover, .fo__docs a:hover { text-decoration-color: currentColor; } }
+.fo__col a:focus-visible, .fo__docs a:focus-visible { outline: var(--focus-ring) solid currentColor; outline-offset: var(--space-4); }
+.fo__legal { display: grid; grid-template-columns: repeat(var(--columns), 1fr); column-gap: var(--gutter); row-gap: var(--space-20); padding-top: var(--space-24); border-top: 1px solid var(--color-paper-16); }
+.fo__req { grid-column: 1 / span 5; display: flex; flex-direction: column; gap: var(--space-4); }
+.fo__docs { grid-column: 7 / span 6; display: flex; flex-wrap: wrap; column-gap: var(--space-24); row-gap: var(--space-8); color: var(--color-fg-on-dark); }
+.fo__lic { grid-column: 1 / span 5; }
+.fo__copy { grid-column: 7 / span 6; align-self: end; }
+.fo__word { width: 100%; height: auto; fill: var(--color-paper-16); }
+@media (max-width: 768px) {
+  .fo__card { gap: var(--space-48); padding: var(--space-40) var(--space-20) var(--space-24); }
+  .fo__top, .fo__legal { grid-template-columns: 1fr; }
+  .fo__brand, .fo__nav, .fo__req, .fo__docs, .fo__lic, .fo__copy { grid-column: 1; }
+}
+@media (max-width: 500px) {
+  .fo__nav { grid-template-columns: 1fr 1fr; row-gap: var(--space-32); }
+}
+
+/* 06 edits – работа с текстом и правками: две компактные карточки с иконками ленты «ТЗ из Word» и «Правки»;
+   своих сцен нет. Бумага, карточки – поверхность «линия», 6 колонок каждая */
+#edits { padding: var(--space-160) var(--page-margin) 0; }
+.ed__list { display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--gutter); }
+.ed__card { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-16); padding: var(--space-32); border-radius: var(--radius-m); background: var(--color-bg-sheet); }
+.ed__card img { width: var(--space-48); height: var(--space-48); margin-bottom: var(--space-8); }
+.ed__card p { max-width: var(--safe-item-max); }
+@media (max-width: 768px) {
+  #edits { padding: var(--space-96) var(--page-margin) 0; }
+  .ed__list { grid-template-columns: 1fr; }
+  .ed__card { padding: var(--space-24); }
+}

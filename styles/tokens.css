@@ -1,0 +1,308 @@
+/* Токены SlideStitch – из концепта B (concepts/b.html), зафиксирован 2026-12-10.
+   Единственное место в проекте, где допустимы сырые значения. Имена = имена в docs/design-system.md → Токены.
+   Новое значение – сначала сюда и в базу, потом в правило. */
+:root {
+  /* Цвет: четыре цвета бренда + белый только для текста на оранжевом */
+  --color-paper: #EFEEEB;
+  --color-ink: #141414;
+  --color-line-solid: #DEDCD7;
+  --color-orange: #FE4D00;
+  --color-white: #FFFFFF;
+
+  --color-bg-page: var(--color-paper);
+  --color-bg-sheet: var(--color-line-solid);
+  --color-bg-dark: var(--color-ink);
+  --color-bg-elevated: var(--color-paper);
+  --color-fg: var(--color-ink);
+  --color-fg-muted: rgba(20, 20, 20, 0.6);          /* 4,6 : 1 на бумаге */
+  --color-fg-on-dark: var(--color-paper);
+  --color-fg-muted-on-dark: rgba(239, 238, 235, 0.65);
+  --color-fg-on-accent: var(--color-white);          /* решение владельца: на оранжевом всегда белый, 3,35 : 1 */
+  --color-accent: var(--color-orange);
+  --color-line: var(--color-line-solid);
+  /* полупрозрачные – только внутри сцен */
+  --color-accent-13: rgba(254, 77, 0, 0.13);
+  --color-accent-0: rgba(254, 77, 0, 0);
+  --color-paper-0: rgba(239, 238, 235, 0);
+  --color-paper-14: rgba(239, 238, 235, 0.14);
+  --color-paper-16: rgba(239, 238, 235, 0.16);
+  --color-paper-50: rgba(239, 238, 235, 0.5);
+  --color-ink-15: rgba(20, 20, 20, 0.15);    /* дорожка полоски времени в панели ленты */
+  --color-ink-28: rgba(20, 20, 20, 0.28);    /* рамка полей ленты */
+  --color-ink-90: rgba(20, 20, 20, 0.9);     /* подложка диалога с промо */
+
+  /* Типографика: одна гарнитура */
+  --font-display: "Medeo Sans", system-ui, sans-serif;
+  --font-text: "Medeo Sans", system-ui, sans-serif;
+
+  --fs-display-xl: clamp(46px, 8.6vw, 126px);
+  --fs-display-xl-short: min(8.6vw, 126px, 14svh);   /* низкое окно: 1536 × 730, 1366 × 768 */
+  --fs-display-l: clamp(40px, 6.6vw, 96px);
+  /* заголовок в две заданные строки: кегль не больше, чем влезает самая длинная строка (9,6 кегля) в ширину колонки */
+  --fs-display-l-two: min(var(--fs-display-l), (100vw - 2 * var(--page-margin)) / 9.6);
+  --fs-display-m: 72px;
+  --fs-title-l: 40px;
+  --fs-title-m: 28px;
+  --fs-body-l: 22px;
+  --fs-body-m: 18px;
+  --fs-ui: 16px;
+  --fs-body-s: 14px;
+  --fs-btn: 19px;
+  --fs-logo: 18px;
+  --fs-menu-link: 28px;
+  --fs-ribbon: 12px;       /* лента PowerPoint – её настоящий кегль */
+  --fs-ribbon-tabs: 13px;
+  --fs-menu-cap: 13px;     /* подписи в меню кнопки справа от слайда */
+  /* текст внутри мини-сцен – в % ширины слайда (cqw), сцена одинакова на любой ширине карточки */
+  --fs-sc-xl: 5.6cqw;
+  --fs-sc-l: 3.8cqw;
+  --fs-sc-m: 3cqw;
+  --fs-sc-s: 2.6cqw;
+  --fs-sc-y: 2.8cqw;
+
+  --lh-display-xl: 0.95;
+  --lh-display-l: 0.98;
+  --lh-display-m: 1;
+  --lh-title-l: 1.05;
+  --lh-title-m: 1.15;
+  --lh-body-l: 1.4;
+  --lh-body: 1.48;
+  --lh-ui: 1.2;
+  --lh-body-s: 1.3;
+  --lh-menu-link: 1.1;
+  --lh-pane-title: 1.25;
+  --lh-pane: 1.45;
+  --lh-ribbon: 1;
+  --lh-ribbon-l: 1.15;
+  --lh-sc: 1.2;
+  --lh-sc-l: 1.3;
+  --lh-sc-y: 1.35;
+
+  --ls-display-xl: -0.05em;
+  --ls-display-l: -0.045em;
+  --ls-display-m: -0.04em;
+  --ls-title-l: -0.03em;
+  --ls-title-m: -0.02em;
+  --ls-body-l: -0.005em;
+  --ls-ui: -0.005em;
+  --ls-btn: -0.01em;
+  --ls-logo: -0.02em;
+  --ls-sc-xl: -0.035em;
+  --ls-sc-l: -0.015em;
+
+  --fw-regular: 400;
+  --fw-body-s: 500;
+  --fw-display: 520;
+  --fw-ui: 560;
+  --fw-strong: 600;
+  --fw-logo: 650;
+  --fw-btn: 700;
+  --fw-sc-y: 480;
+
+  /* знак-стежок внутри H1 */
+  --mark-size: 0.78em;
+  --mark-shift: -0.06em;
+  --mark-gap: 0.04em;
+  --roll-h: 1.2em;
+
+  /* Сетка: контейнер во всю ширину окна, как в концепте */
+  --container: 100%;
+  --columns: 12;
+  --gutter: 24px;
+  --page-margin: 48px;
+  --page-margin-mobile: 20px;
+
+  /* Отступы – значения концепта */
+  --space-2: 2px;
+  --space-10: 10px;
+  --space-18: 18px;
+  --space-4: 4px;
+  --space-6: 6px;
+  --space-8: 8px;
+  --space-12: 12px;
+  --space-14: 14px;
+  --space-16: 16px;
+  --space-20: 20px;
+  --space-24: 24px;
+  --space-28: 28px;
+  --space-32: 32px;
+  --space-36: 36px;
+  --space-40: 40px;
+  --space-48: 48px;
+  --space-56: 56px;
+  --space-64: 64px;
+  --space-72: 72px;
+  --space-96: 96px;
+  --space-120: 120px;
+  --space-140: 140px;
+  --space-160: 160px;
+  --space-168: 168px;
+  --space-152: 152px;
+  --space-200: 200px;
+  --space-232: 232px;
+  --space-240: 240px;
+  --space-section: var(--space-160);
+  --space-section-mobile: var(--space-96);
+
+  /* Размеры элементов */
+  --bar-top: 16px;
+  --bar-w: 640px;
+  --bar-w-open: 1344px;
+  --bar-h: 52px;
+  --ctl-h: 44px;
+  --burger-w: 16px;
+  --burger-line: 1.5px;
+  --burger-shift: 2.75px;
+  --logo-size: 28px;
+  --btn-h: 60px;
+  --btn-pad: 28px;
+  --btn-arr-shift: 5px;
+  --hero-sub-max: 960px;
+  /* tab: абзац до 768 (osmo), видео 320, перекрестие линий через всю секцию */
+  --tab-text-max: 1040px;   /* абзац «О плагине» – 5–6 строк на широком экране (osmo) */
+  --tab-text-max-s: 560px;
+  --tab-video-w: 320px;
+  --line-run: 100vw;
+  --line-run-v: 200vh;
+  --sel-stroke: 1.5px;
+  --sel-handle: 10px;
+  --play-w: 10px;
+  --play-h: 12px;
+  --player-max: 1200px;
+  --ctl-h-s: 40px;
+  /* features: окно под полосой меню (16 + 52 + поля), не выше 748; лента – размеры настоящей ленты Office */
+  --lead-max: 544px;
+  --safe-lead-max: 520px;
+  --safe-item-max: 560px;
+  --au-photo-w: 280px;         /* фото автора – квадратная карточка над заголовком (правка владельца 2026-12-10) */
+  --au-photo-w-s: 216px;       /* то же на телефоне */
+  --au-text-max: 720px;        /* абзацы автора по центру */
+  --au-photo-pos: 50% 30%;     /* кадрирование квадрата: лицо в верхней трети */
+  /* тег над заголовком секции: пунктирная рамка выделения с маркерами и курсор (компонент .tag) */
+  --tag-pad-y: 6px;
+  --tag-pad-x: 12px;
+  --tag-cur: 14px;
+  --tag-handle: 6px;
+  --tag-dash: 1px;
+  /* buy: плашка «что входит» уже, иллюстрация Mac «в работе» */
+  --by-ill-max: 560px;
+  /* keys: стек карточек (sticky) – верх прилипания под полосой меню, поле карточки, слайд вписывается в экран */
+  --stack-top: 88px;
+  --stack-pad: 40px;
+  --stack-gap: 32px;
+  --stack-fig-max: calc((100svh - var(--stack-top) - 2 * var(--stack-pad) - var(--space-24)) * 1.6);
+  --stack-scale: 0.94;
+  /* faq: значок «плюс» аккордеона */
+  --fs-wordmark: 200px;   /* название в подвале: SVG-единицы viewBox 1000 × 176, ширину задаёт textLength */
+  --fq-ico: 20px;
+  --fq-ico-line: 1.5px;
+  --rot-handle-gap: 28px;      /* ручка поворота над рамкой выделения */
+  --review-min-h: 280px;       /* карточка отзыва держит место, пока текста нет */
+  --win-h: min(100svh - 88px, 748px);
+  --rb-tab-gap: 22px;
+  --rb-tab-pad: 18px;
+  --rb-tab-pb: 9px;
+  --rb-tab-line: 2px;
+  --rb-g-pad: 2.5px;
+  --rb-n-pt: 3px;
+  --rb-b-h: 25px;
+  --rb-ico: 16px;
+  --rb-l-gap: 5px;
+  --rb-l-h: 79px;
+  --rb-l-px: 3px;
+  --rb-dd-w: 3px;
+  --rb-dd-h: 3.5px;
+  --rb-in-w: 34px;
+  --rb-in-h: 19px;
+  --rb-in-px: 5px;
+  --rb-cur-w: 22px;
+  --rb-cur-dx: -5px;
+  --rb-cur-dy: -3px;
+  --pane-w: 240px;
+  --pane-pb: 22px;
+  --pane-min-h: 200px;
+  --fm-it-h: 34px;
+  --prog-h: 2px;
+  --focus-ring: 2px;
+  --sc-cur-w: 4.6cqw;
+  /* колесо hero: R – радиус дуги, W – ширина карточки, G – зазор по дуге, H – высота карточки */
+  --wheel-h: 548px;
+  /* радиус растёт с шириной окна: на 1920 края дуги иначе уходят под низ колеса и карточки режутся (правка владельца) */
+  --wheel-r: max(1500px, calc(1500px + (100vw - 1440px) * 2.1));
+  --wheel-w: 480px;
+  --wheel-g: 40px;
+  --wheel-card-h: 344px;
+  --wheel-fade: 140px;   /* боковые карточки дуги растворяются у низа колеса, а не режутся линией; центральная выше этой зоны */
+
+  /* keys и charts: подписи иллюстраций не мельче 11 px, плитки диаграмм */
+  --fs-tile-l: 22px;
+  --fs-ill-text-min: 12px;
+  --tile-svg-min: 112px;
+  --fs-chg-lab-min: 19px;
+  --tile-w: 260px;
+  --tile-w-wide: 400px;
+  --tile-svg-h: 148px;
+  --fs-ill-min: 11px;
+  --fs-chg-t-min: 15px;
+  --side-w: 216px;
+  --color-paper-30: rgba(239, 238, 235, 0.3);
+  --color-accent-12: rgba(254, 77, 0, 0.12);
+  --color-ink-25: rgba(20, 20, 20, 0.25);
+  --dur-350: 350ms;
+
+  /* Радиусы: одна слабо скруглённая форма, вложенный – радиус плашки минус её поле */
+  --radius-m: 6px;
+  --radius-s: 3px;
+  --radius-xs: 2px;   /* маркеры выделения и поля ленты – как в PowerPoint */
+
+  /* Движение: CSS-кривая и имена кривых GSAP (их читает js) */
+  --ease-out: cubic-bezier(0.22, 0.8, 0.24, 1);
+  --gsap-out: expo.out;
+  --gsap-inout: power3.inOut;
+  --gsap-pop: back.out(2.2);
+  --dur-250: 250ms;
+  --dur-200: 200ms;
+  --dur-300: 300ms;
+  --dur-400: 400ms;
+  --dur-450: 450ms;
+  --dur-700: 700ms;
+  --reveal-y: 24px;
+
+  /* Слои */
+  --z-scene: 0;
+  --z-content: 1;
+  --z-header: 50;
+}
+
+@media (max-width: 768px) {
+  :root {
+    --page-margin: 32px;
+    --gutter: 16px;
+    --fs-display-m: 48px;
+    --fs-title-l: 32px;
+    --fs-title-m: 24px;
+    --fs-body-l: 19px;
+    --wheel-h: 330px;
+    --wheel-r: 920px;
+    --wheel-w: 320px;
+    --wheel-g: 24px;
+    --wheel-card-h: 244px;
+    --wheel-fade: 56px;
+    --stack-pad: 20px;
+    --stack-gap: 24px;
+    /* текст мини-сцен на телефоне не мельче 11 px (web-design-review №13): карточка колеса 320 – 2,6 cqw было бы 8 px */
+    --fs-sc-s: max(2.6cqw, var(--fs-ill-min));
+    --fs-sc-m: max(3cqw, var(--fs-ill-min));
+    --fs-sc-y: max(2.8cqw, var(--fs-ill-min));
+    --fs-sc-l: max(3.8cqw, var(--fs-ill-min));
+  }
+}
+@media (max-width: 500px) {
+  :root {
+    --page-margin: var(--page-margin-mobile);
+    --fs-display-m: 38px;
+    --fs-title-l: 28px;
+    --fs-title-m: 22px;
+    --fs-body-l: 18px;
+  }
+}

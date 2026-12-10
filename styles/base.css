@@ -1,0 +1,135 @@
+/* База: шрифт, reset, документ, сетка, шкала текста, состояния движения. Сырых значений здесь нет – только токены. */
+@font-face { font-family: "Medeo Sans"; src: url("../assets/fonts/MedeoSans.ttf") format("truetype"); font-weight: 100 900; font-display: swap; }
+
+*, *::before, *::after { box-sizing: border-box; }
+* { margin: 0; padding: 0; }
+html { -webkit-text-size-adjust: 100%; background: var(--color-bg-page); color: var(--color-fg); }
+body {
+  min-height: 100dvh;
+  background: var(--color-bg-page);
+  color: var(--color-fg);
+  font-family: var(--font-text);
+  font-optical-sizing: auto;
+  font-size: var(--fs-body-m);
+  line-height: var(--lh-body);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+img, video, canvas, svg { display: block; max-width: 100%; }
+img, video { height: auto; }
+button, input, textarea, select { font: inherit; color: inherit; }
+button { background: none; border: 0; padding: 0; cursor: pointer; }
+a { color: inherit; text-decoration: none; }
+ul, ol { list-style: none; padding: 0; }
+p, h1, h2, h3, h4 { overflow-wrap: break-word; }
+h1, h2, h3 { text-wrap: balance; }
+p, li { text-wrap: pretty; }
+
+/* Сетка: контейнер с полями и 12 колонок. Ширина элементов – через grid-column, не через px */
+.wrapper {
+  width: 100%;
+  max-width: var(--container);
+  margin-inline: auto;
+  padding-inline: var(--page-margin);
+}
+.grid-12 {
+  display: grid;
+  grid-template-columns: repeat(var(--columns), minmax(0, 1fr));
+  column-gap: var(--gutter);
+}
+.section { padding-block: var(--space-section); }
+.section--dark { background: var(--color-bg-dark); color: var(--color-fg-on-dark); }
+.section--sheet { background: var(--color-bg-sheet); }
+
+/* Шкала текста. Размер текста в правилах секций не ставится – только эти классы; кегли по брейкпоинтам – в tokens.css */
+.display-xl { font-family: var(--font-display); font-size: var(--fs-display-xl); line-height: var(--lh-display-xl); letter-spacing: var(--ls-display-xl); font-weight: var(--fw-display); }
+.display-l  { font-family: var(--font-display); font-size: var(--fs-display-l);  line-height: var(--lh-display-l);  letter-spacing: var(--ls-display-l);  font-weight: var(--fw-display); }
+.display-l--two { font-size: var(--fs-display-l-two); }
+.display-m  { font-family: var(--font-display); font-size: var(--fs-display-m);  line-height: var(--lh-display-m);  letter-spacing: var(--ls-display-m);  font-weight: var(--fw-display); }
+.title-l    { font-family: var(--font-display); font-size: var(--fs-title-l);    line-height: var(--lh-title-l);    letter-spacing: var(--ls-title-l);    font-weight: var(--fw-display); }
+.title-m    { font-family: var(--font-display); font-size: var(--fs-title-m);    line-height: var(--lh-title-m);    letter-spacing: var(--ls-title-m);    font-weight: var(--fw-display); }
+.body-l     { font-size: var(--fs-body-l); line-height: var(--lh-body-l); letter-spacing: var(--ls-body-l); }
+.body-m     { font-size: var(--fs-body-m); line-height: var(--lh-body); }
+.ui         { font-size: var(--fs-ui); line-height: var(--lh-ui); letter-spacing: var(--ls-ui); font-weight: var(--fw-ui); }
+.body-s     { font-size: var(--fs-body-s); line-height: var(--lh-body-s); font-weight: var(--fw-body-s); }
+/* текст компонентов: кнопка покупки, надпись логотипа, ссылки панели меню */
+.btn        { font-size: var(--fs-btn); line-height: var(--lh-ui); }
+.logo-text  { font-size: var(--fs-logo); line-height: var(--lh-ui); font-weight: var(--fw-logo); letter-spacing: var(--ls-logo); }
+.ribbon     { font-size: var(--fs-ribbon); line-height: var(--lh-ribbon); }
+.ribbon-tabs { font-size: var(--fs-ribbon-tabs); line-height: var(--lh-ribbon); }
+.pane-title { font-size: var(--fs-ui); line-height: var(--lh-pane-title); font-weight: var(--fw-logo); letter-spacing: var(--ls-btn); }
+.pane-text  { font-size: var(--fs-ui); line-height: var(--lh-pane); }
+.fm .sc-s   { font-size: var(--fs-menu-cap); }
+.menu-link  { font-size: var(--fs-menu-link); line-height: var(--lh-menu-link); letter-spacing: var(--ls-title-m); font-weight: var(--fw-body-s); }
+.muted      { color: var(--color-fg-muted); }
+.section--dark .muted { color: var(--color-fg-muted-on-dark); }
+/* H1 в низком окне зависит и от высоты: верх колеса виден в первом экране (web-design-review №95) */
+@media (min-width: 769px) and (max-height: 860px) { .display-xl { font-size: var(--fs-display-xl-short); } }
+
+/* Шкала текста внутри мини-сцен (компонент .sc): в % ширины слайда */
+.sc      { font-size: var(--fs-sc-m); line-height: var(--lh-sc); }
+.sc-xl   { font-size: var(--fs-sc-xl); line-height: var(--lh-display-m); font-weight: var(--fw-strong); letter-spacing: var(--ls-sc-xl); }
+.sc-l    { font-size: var(--fs-sc-l); line-height: var(--lh-sc-l); font-weight: var(--fw-body-s); letter-spacing: var(--ls-sc-l); }
+.sc-m    { font-size: var(--fs-sc-m); line-height: var(--lh-sc); font-weight: var(--fw-ui); }
+.sc-s, .sc .sc-ui, .sc .lab, .sc .key, .sc .p-pan { font-size: var(--fs-sc-s); line-height: var(--lh-sc); }
+.sc-s    { font-weight: var(--fw-display); }
+.sc .y-t { font-size: var(--fs-sc-y); line-height: var(--lh-sc-y); font-weight: var(--fw-sc-y); }
+
+/* Текст иллюстраций keys и charts (слайды «Изменения» и фишек, плитки диаграмм): в cqw, не мельче 11 px */
+.ch__grid .tile--L p b { font-size: var(--fs-tile-l); }
+.chg__slide > * { font-size: 2.2cqw; }
+.chg__t { font-size: 3.4cqw; }
+.chg__lab { font-size: max(3.2cqw, var(--fs-chg-lab-min)); }
+.k-t { font-size: 4.4cqw; }
+.k-pl b { font-size: 4.6cqw; }
+.k-pl span { font-size: max(2.2cqw, var(--fs-ill-min)); }
+.k-key { font-size: max(2.4cqw, var(--fs-ill-min)); }
+.k-lab { font-size: max(2.4cqw, var(--fs-ill-min)); }
+.k-ui, .k-btn { font-size: max(2.2cqw, var(--fs-ill-min)); }
+.km-b span { font-size: max(2.4cqw, var(--fs-ill-min)); }
+.k-tabs span { font-size: max(2.2cqw, var(--fs-ill-min)); }
+.k-cap { font-size: max(2cqw, var(--fs-ill-min)); }
+.k-it { font-size: max(2.2cqw, var(--fs-ill-min)); }
+.k-up { font-size: max(2.2cqw, var(--fs-ill-min)); }
+.k-side .k-tabs span { font-size: var(--fs-body-s); }
+.k-side .k-cap { font-size: var(--fs-menu-cap); }
+.k-side .k-it { font-size: var(--fs-body-s); }
+.k-side .k-up { font-size: var(--fs-body-s); }
+.ky-p { font-size: max(3.6cqw, var(--fs-ill-text-min)); }
+/* название в подвале – SVG-знак во всю ширину, кегль в единицах viewBox */
+.fo__word text { font-family: var(--font-display); font-weight: var(--fw-display); font-size: var(--fs-wordmark); letter-spacing: var(--ls-display-xl); }
+.wip__lab { font-size: max(2.6cqw, var(--fs-ill-min)); line-height: var(--lh-sc); }
+.tile text { font-family: inherit; }
+@media (max-width: 1100px) and (min-width: 769px) {
+  .ch__grid .tile--L p b { font-size: var(--fs-ui); }
+}
+@media (max-width: 768px) {
+  .ch__grid .tile--L p b { font-size: var(--fs-ui); }
+}
+@media (max-width: 500px) {
+  .chg__slide > * { font-size: max(2.2cqw, var(--fs-ill-min)); }
+  .chg__t { font-size: max(3.4cqw, var(--fs-chg-t-min)); }
+}
+@media (max-width: 400px) {
+  .seg button { font-size: var(--fs-body-s); }
+}
+
+/* Движение: пока JS не подготовил элемент, он скрыт – но только когда движение включено (html.has-motion).
+   Без JS, в ?static и при prefers-reduced-motion класса нет, и всё видно сразу */
+.has-motion [data-reveal]:not(.is-ready) { visibility: hidden; }
+
+/* Холст сцены: единственное абсолютное позиционирование по умолчанию (docs/scene.md) */
+[data-scene] { position: relative; }
+[data-scene] canvas { position: absolute; inset: 0; width: 100%; height: 100%; z-index: var(--z-scene); }
+[data-scene] > :not(canvas) { position: relative; z-index: var(--z-content); }
+[data-scene].is-live .scene__fallback { display: none; }
+
+/* служебный класс для чтения с экрана: absolute – не раскладка */
+.visually-hidden {
+  position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap;
+}
+
+@media (max-width: 768px) {
+  .wrapper { padding-inline: var(--page-margin); }
+  .section { padding-block: var(--space-section-mobile); }
+}
