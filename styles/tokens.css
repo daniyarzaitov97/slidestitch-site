@@ -211,7 +211,6 @@
   --fq-ico: 20px;
   --fq-ico-line: 1.5px;
   --rot-handle-gap: 28px;      /* ручка поворота над рамкой выделения */
-  --review-min-h: 280px;       /* карточка отзыва держит место, пока текста нет */
   --win-h: min(100svh - 88px, 748px);
   --rb-tab-gap: 22px;
   --rb-tab-pad: 18px;

@@ -11,10 +11,10 @@
   <link rel="preload" href="assets/fonts/MedeoSans.ttf" as="font" type="font/ttf" crossorigin>
 
   <!-- Стили: порядок важен – токены → база → компоненты → секции. Перед выкладкой поднять ?v=N -->
-  <link rel="stylesheet" href="styles/tokens.css?v=7">
-  <link rel="stylesheet" href="styles/base.css?v=7">
-  <link rel="stylesheet" href="styles/components.css?v=7">
-  <link rel="stylesheet" href="styles/sections.css?v=7">
+  <link rel="stylesheet" href="styles/tokens.css?v=8">
+  <link rel="stylesheet" href="styles/base.css?v=8">
+  <link rel="stylesheet" href="styles/components.css?v=8">
+  <link rel="stylesheet" href="styles/sections.css?v=8">
 
   <!-- 3D: Three.js через importmap, грузится лениво из js/scene.js только если на странице есть [data-scene] -->
   <script type="importmap">
@@ -69,6 +69,7 @@
             <a class="menu-link" href="#buy">Цена</a>
             <a class="menu-link" href="#faq">Вопросы и&nbsp;ответы</a>
             <a class="menu-link" href="#author">Об&nbsp;авторе</a>
+            <a class="menu-link" href="#reviews">Отзывы</a>
           </div>
           <div class="bar__offer">
             <p class="title-l">290 ₽ один раз</p>
@@ -398,6 +399,32 @@
     </div>
   </section>
 
+  <!-- 8. Отзывы тестировщиков: два настоящих с фото, два места под отзывы – lorem и иконка человека, по просьбе владельца (карта секций: reviews) -->
+  <section id="reviews" class="section--sheet">
+    <div class="rv__head">
+      <p class="tag tag--start ui" data-reveal="fade"><svg class="tag__cur" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3l14 8.2-6.2 1.5L9.6 19z"/></svg>Бета-тест<span class="sel-frame sel-frame--tag" aria-hidden="true" data-reveal="frame"><i></i><i></i><i></i><i></i></span></p>
+      <h2 class="display-m" data-reveal="lines">Отзывы тестировщиков</h2>
+    </div>
+    <div class="rv__list" data-reveal="stagger">
+      <figure class="rv__card">
+        <blockquote class="rv__q body-m"><p>Занимаюсь дизайном презентаций, каждый день работаю в&nbsp;PowerPoint и&nbsp;точно могу сказать, что это лучшее, что случалось в&nbsp;мире дизайна презентаций. Надстройка, которая нужна, кажется, всем&nbsp;– и&nbsp;дизайнерам, и&nbsp;тем, кто по&nbsp;работе делает презентации самостоятельно. Ускоряет работу с&nbsp;текстом, позволяет выставлять более точные настройки по&nbsp;пикселям. Интуитивный интерфейс, все подписано, выглядит просто как дополнительные функции в&nbsp;PowerPoint, о&nbsp;которых лично я&nbsp;могла только мечтать.</p></blockquote>
+        <figcaption class="rv__who"><img class="rv__ava" src="assets/img/review-anna.webp" width="224" height="224" alt=""><span class="rv__name"><b class="ui">Анна Гроховска</b><span class="body-s muted">дизайнер презентаций</span></span></figcaption>
+      </figure>
+      <figure class="rv__card">
+        <blockquote class="rv__q body-m"><p>Занимаюсь дизайном презентаций в&nbsp;PowerPoint уже очень давно и&nbsp;в&nbsp;найме, и&nbsp;на&nbsp;фрилансе. Всю дорогу удивлялся, как в&nbsp;таком универсальном инструменте для&nbsp;дизайнера за&nbsp;полтора десятка лет так и&nbsp;не&nbsp;появилось простых функций, пока не&nbsp;познакомился со&nbsp;SlideStitch от&nbsp;Данияра. И&nbsp;это лучшее, что случилось за&nbsp;2026 год в&nbsp;дизайне презентаций. Сложные скругления, требовавшие ручной обработки на&nbsp;минуты теперь занимают 1–2 секунды. Сетка позволяет не&nbsp;прикидывать размер объектов на&nbsp;раскадровке, а&nbsp;новые типы диаграмм, которые создавались вручную часами из&nbsp;свг-фигур, теперь доступны как обычные диаграммы.</p><p>Ставьте себе обязательно, если ваша ниша&nbsp;– дизайн презентаций, дизайн карточек или вы&nbsp;просто регулярно используете powerpoint для&nbsp;работы</p></blockquote>
+        <figcaption class="rv__who"><img class="rv__ava" src="assets/img/review-alexander.webp" width="224" height="224" alt=""><span class="rv__name"><b class="ui">Александр Байдин</b><span class="body-s muted">дизайнер презентаций</span></span></figcaption>
+      </figure>
+      <figure class="rv__card">
+        <blockquote class="rv__q body-m">Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum. Sed ut perspiciatis unde omnis.</blockquote>
+        <figcaption class="rv__who"><span class="rv__ava rv__ava--icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="9" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7z"/></svg></span><span class="rv__name"><b class="ui">Имя Фамилия</b><span class="body-s muted">Должность, компания</span></span></figcaption>
+      </figure>
+      <figure class="rv__card">
+        <blockquote class="rv__q body-m">Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, sed quia consequuntur magni dolores eos qui ratione voluptatem.</blockquote>
+        <figcaption class="rv__who"><span class="rv__ava rv__ava--icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="9" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7z"/></svg></span><span class="rv__name"><b class="ui">Имя Фамилия</b><span class="body-s muted">Должность, компания</span></span></figcaption>
+      </figure>
+    </div>
+  </section>
+
   <!-- 9. Покупка: Windows / Mac, цена, что входит (карта секций: buy) -->
   <section id="buy" class="section--dark" data-surface="dark">
     <div class="by__head">
@@ -493,7 +520,7 @@
         </div>
         <div class="fo__col">
           <p class="body-s">Покупка</p>
-          <a href="#buy">Цена</a><a href="#faq">Вопросы и&nbsp;ответы</a><a href="#author">Об&nbsp;авторе</a>
+          <a href="#buy">Цена</a><a href="#faq">Вопросы и&nbsp;ответы</a><a href="#author">Об&nbsp;авторе</a><a href="#reviews">Отзывы</a>
         </div>
         <div class="fo__col">
           <p class="body-s">Связь</p>
