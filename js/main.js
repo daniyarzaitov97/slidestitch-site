@@ -1,15 +1,16 @@
 /* Запуск. Режимы: ?static – без анимаций, всё видно (для скриншотов); &to=<id> – показать секцию (headless не рисует прокрутку,
    поэтому страница сдвигается отрицательным margin); prefers-reduced-motion – как static, но Lenis тоже выключен.
    Движение – js/motion.js (описание приёмов в docs/motion.md), 3D – js/scene.js лениво (docs/scene.md). */
-import { initMotion } from './motion.js?v=6';
-import { initNav } from './nav.js?v=6';
-import { initHero } from './hero.js?v=6';
-import { initTab } from './tab.js?v=6';
-import { initFeatures } from './features.js?v=6';
-import { initKeys } from './keys.js?v=6';
-import { initCharts } from './charts.js?v=6';
-import { initBuy } from './buy.js?v=6';
-import { initTags } from './tags.js?v=6';
+import { initMotion } from './motion.js?v=7';
+import { initNav } from './nav.js?v=7';
+import { initHero } from './hero.js?v=7';
+import { initTab } from './tab.js?v=7';
+import { initFeatures } from './features.js?v=7';
+import { initKeys } from './keys.js?v=7';
+import { initCharts } from './charts.js?v=7';
+import { initBuy } from './buy.js?v=7';
+import { initTags } from './tags.js?v=7';
+import { initPrice } from './price.js?v=7';
 
 const params = new URLSearchParams(location.search);
 const isStatic = params.has('static');
@@ -63,6 +64,7 @@ const showSection = () => {
 };
 
 document.fonts.ready.then(() => {
+  initPrice();
   initNav();
   let lenis = null;
   if (motionOn) {

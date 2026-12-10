@@ -378,13 +378,15 @@ html:not(.has-motion) .prog { visibility: hidden; }
 
 /* 08 reviews – отзывы тестировщиков: 2 × 2 карточки на поверхности «линия» (две настоящие, две – места под отзывы), текст отзыва, внизу фото, имя и роль */
 #reviews { display: flex; flex-direction: column; gap: var(--space-56); padding: var(--space-160) var(--page-margin); }
-.rv__head { display: flex; flex-direction: column; gap: var(--space-24); }
+.rv__head { display: flex; flex-direction: column; align-items: center; gap: var(--space-24); text-align: center; }
+.rv__head h2 { max-width: var(--rv-title-max); text-wrap: balance; }
 .rv__list { display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--gutter); }
 .rv__card { display: flex; flex-direction: column; justify-content: space-between; gap: var(--space-32); padding: var(--space-32); border-radius: var(--radius-m); background: var(--color-bg-page); }
 .rv__q { display: flex; flex-direction: column; gap: var(--space-16); text-wrap: pretty; }
 .rv__who { display: flex; align-items: center; gap: var(--space-16); }
-.rv__ava { flex: none; width: var(--space-56); height: var(--space-56); border-radius: var(--radius-m); object-fit: cover; }
+.rv__ava { flex: none; width: var(--space-72); height: var(--space-72); border-radius: var(--radius-m); object-fit: cover; }
 .rv__name { display: flex; flex-direction: column; gap: var(--space-4); }
+.rv__name b { font-weight: var(--fw-ui); }
 /* место под отзыв: иконка человека в квадрате вместо фото */
 .rv__ava--icon { display: grid; place-items: center; background: var(--color-bg-sheet); }
 .rv__ava--icon svg { width: var(--space-32); height: var(--space-32); fill: var(--color-fg-muted); }
